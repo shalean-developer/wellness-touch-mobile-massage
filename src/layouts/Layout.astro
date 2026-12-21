@@ -1,0 +1,58 @@
+---
+import '@fontsource/marcellus/latin-400.css';
+import '@fontsource-variable/figtree/wght.css';
+import '../styles/global.css';
+import marcellus from '@fontsource/marcellus/files/marcellus-latin-400-normal.woff2?url';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+import { nav, site } from '../data/site';
+import { generalWhatsapp } from '../lib/booking';
+import { businessSchema, breadcrumbSchema } from '../lib/schema';
+
+interface Props { title: string; description: string; schema?: object[]; noindex?: boolean }
+const { title, description, schema = [], noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const og = new URL('/og-image.jpg', Astro.site).href;
+const here = nav.find((n) => n.href === Astro.url.pathname);
+const data = noindex ? [] : [
+  ...(here?.href === '/' ? [businessSchema()] : here ? [breadcrumbSchema(here.label, canonical)] : []),
+  ...schema,
+];
+// Escaping "<" keeps any text in the data from closing the script element.
+const json = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
+---
+<!doctype html>
+<html lang="en-ZA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="en_ZA" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.name}: ${site.tagline}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#033629" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href={marcellus} as="font" type="font/woff2" crossorigin />
+    {data.map((d) => <script is:inline type="application/ld+json" set:html={json(d)} />)}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header />
+    <main id="main" tabindex="-1"><slot /></main>
+    <Footer />
+    <aside aria-label="Quick contact"><a class="fab" href={generalWhatsapp} target="_blank" rel="noopener"><Icon name="chat" /><span class="word">WhatsApp</span><span class="vh"> us to enquire</span></a></aside>
+    <script>import '../scripts/site';</script>
+  </body>
+</html>

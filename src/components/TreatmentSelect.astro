@@ -1,0 +1,18 @@
+---
+import { formatPrice, optionLabel, priceList } from '../data/pricing';
+interface Props { id: string; error?: boolean }
+const { id, error = false } = Astro.props;
+---
+<div class="field">
+  <label for={id}>Preferred massage</label>
+  <select id={id} name="treatment" required aria-describedby={error ? `${id}-err` : undefined}>
+    <option value="">Choose a massage</option>
+    {priceList.map((g) => (
+      <optgroup label={g.name}>
+        {g.options.map((o) => <option value={o.id} data-price={formatPrice(o.price)}>{optionLabel(g, o)}, {formatPrice(o.price)}</option>)}
+      </optgroup>
+    ))}
+  </select>
+  {error && <p class="err" id={`${id}-err`}></p>}
+</div>
+<p class="quote empty" aria-live="polite" data-quote={id}><span>Listed price</span><b>Choose a massage first</b></p>

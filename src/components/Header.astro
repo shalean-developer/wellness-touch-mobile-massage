@@ -1,0 +1,20 @@
+---
+import Brand from './Brand.astro';
+import Icon from './Icon.astro';
+import { nav } from '../data/site';
+const path = Astro.url.pathname;
+---
+<header class="top">
+  <div class="wrap">
+    <Brand />
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">
+      <Icon name="menu" class="open" /><Icon name="close" class="shut" />Menu
+    </button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <ul>
+        {nav.map((n) => <li><a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a></li>)}
+        <li><a class="btn small" href="/contact/#booking">Book a massage</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>

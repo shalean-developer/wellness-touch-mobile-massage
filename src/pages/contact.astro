@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/Layout.astro';
+import BookingForm from '../components/BookingForm.astro';
+import Icon from '../components/Icon.astro';
+import { site, telHref } from '../data/site';
+import { generalWhatsapp } from '../lib/booking';
+---
+<Layout title="Book a Mobile Massage in Cape Town | Contact Wellness Touch" description="Send a booking enquiry on WhatsApp, or call 075 448 1780. Choose your massage, preferred date and time, and we will reply to confirm availability.">
+  <section class="band cream">
+    <div class="wrap split wide-r top-align">
+      <div class="stack">
+        <h1>Book your massage</h1>
+        <p class="lead">Fill in the form and it writes a WhatsApp message for you to send. Prefer to talk? Call or message us directly.</p>
+        <p><a class="phone" href={telHref}>{site.phoneDisplay}</a></p>
+        <div class="btns">
+          <a class="btn" href={generalWhatsapp} target="_blank" rel="noopener"><Icon name="chat" />Message on WhatsApp</a>
+          <a class="btn line" href={telHref}><Icon name="phone" />Call us</a>
+        </div>
+        <h2 style="font-size:1.6rem;margin-top:1.6em">After you send your enquiry</h2>
+        <ul class="why" style="margin-top:18px">
+          <li><Icon name="check" /><b>We read it</b><span>We check your date, time and area.</span></li>
+          <li><Icon name="check" /><b>We reply on WhatsApp</b><span>If your first choice is not available, we can look at other times with you.</span></li>
+          <li><Icon name="check" /><b>We confirm together</b><span>Your appointment is set only once we have agreed the details.</span></li>
+        </ul>
+      </div>
+      <div id="booking"><h2 class="vh">Booking enquiry</h2><BookingForm /></div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap split top-align">
+      <div class="stack"><h2>Before we visit</h2><p>Choose a quiet, private space with room to move around. Tell us about gates, parking, lifts or a hotel reception we should know about.</p></div>
+      <div class="stack"><h2>Your health comes first</h2><p>Let us know about injuries, recent surgery, pregnancy, allergies or medical conditions before your appointment. If you are unsure whether massage is right for you, please ask your doctor.</p><p><a class="textlink" href="/service-areas/">Check the areas we cover</a></p></div>
+    </div>
+  </section>
+</Layout>

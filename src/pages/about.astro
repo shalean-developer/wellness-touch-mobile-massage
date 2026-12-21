@@ -1,0 +1,61 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+import stool from '../assets/images/stool.jpg';
+import towels from '../assets/images/towels.jpg';
+import { site } from '../data/site';
+---
+<Layout title="About Wellness Touch | Mobile Massage in Cape Town" description="Wellness Touch brings massage to homes, hotels and workplaces around Cape Town. Read about our approach, our mission and what you can expect when you book.">
+  <PageHead title="About Wellness Touch" intro="We believe a good massage should fit around your day, not the other way round." image={stool} alt="Massage oils and a lit candle on a small wooden table">
+    <div class="btns"><a class="btn gold" href="/contact/#booking">Book a massage</a><a class="btn line" href="/services/">See our massages</a></div>
+  </PageHead>
+  <section class="band">
+    <div class="wrap split top-align">
+      <div class="stack">
+        <h2>Massage without the outing</h2>
+        <p>{site.name} is a mobile massage service based on one simple idea: relaxing is easier when you do not have to go anywhere.</p>
+        <p>We take bookings at homes, hotels and workplaces in Cape Town, the Southern and Northern Suburbs, Stellenbosch and Somerset West. Our menu covers Swedish and deep tissue massage, aromatherapy, reflexology, combinations and foot care.</p>
+      </div>
+      <div class="stack">
+        <h2>Relax, rebalance, rejuvenate</h2>
+        <p>Those three words are our philosophy. Relax, because the first job of a massage is to let you put the day down. Rebalance, because an hour of stillness changes the pace of a week. Rejuvenate, because you should get up feeling looked after.</p>
+        <p>We keep our promises modest. Massage is a pleasure and a form of self-care. It does not replace medical advice or treatment.</p>
+      </div>
+    </div>
+  </section>
+  <section class="band cream">
+    <div class="wrap split">
+      <Image class="photo" src={towels} alt="Stack of cream and emerald towels with a small bowl of massage oil" widths={[480, 800, 1200]} sizes="(min-width: 860px) 46vw, 90vw" />
+      <div class="stack">
+        <h2>How we approach a session</h2>
+        <p>It starts before the appointment. Tell us what you would like, where you feel tight, and anything about your health that matters. If you are unsure which massage to pick, ask and we will help you compare them.</p>
+        <p>During the massage, the pressure is yours to set. Say firmer, softer or stop at any time. Conversation is welcome, and so is silence.</p>
+      </div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap split wide-r top-align">
+      <div class="stack"><h2>What you can expect from us</h2><p class="lead">Our commitment covers the whole experience, from first message to last minute.</p></div>
+      <div class="values">
+        <div><h3>Straight answers</h3><p>Prices are published. If a date or an area does not work, we tell you.</p></div>
+        <div><h3>Respect for your space</h3><p>We are guests in your home, room or office, and we act like it.</p></div>
+        <div><h3>Privacy</h3><p>Your address and health information are for planning your appointment and nothing else.</p></div>
+        <div><h3>Care with the details</h3><p>We agree the treatment, time and place with you before anything is confirmed.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="band dark">
+    <div class="wrap split top-align">
+      <div class="stack"><h2>Our mission</h2><p class="lead">To make a calm, professional massage easy to arrange for anyone in and around Cape Town, in the place where they feel most at ease.</p></div>
+      <div class="stack"><h2>Why mobile matters</h2><p class="lead">No traffic, no parking, no waiting room. You choose the room and the music. Afterwards, you are already where you want to be.</p></div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap stack">
+      <h2>Find what suits you</h2>
+      <p class="lead">Compare the treatments, look at the prices, or go straight to the booking form.</p>
+      <div class="btns"><a class="btn" href="/contact/#booking">Book a massage</a><a class="btn line" href="/pricing/">See prices</a><a class="btn line" href="/service-areas/">Check your area</a></div>
+    </div>
+  </section>
+</Layout>

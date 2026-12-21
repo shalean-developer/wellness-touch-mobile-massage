@@ -1,0 +1,22 @@
+---
+import Brand from './Brand.astro';
+import { nav, site, telHref } from '../data/site';
+import { services } from '../data/services';
+import { areas } from '../data/areas';
+import { generalWhatsapp } from '../lib/booking';
+---
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <Brand />
+        <p class="tag">{site.tagline}</p>
+        <p><a href={telHref}>Call {site.phoneDisplay}</a><br /><a href={generalWhatsapp} target="_blank" rel="noopener">WhatsApp {site.phoneDisplay}</a></p>
+      </div>
+      <nav aria-label="Pages"><h2>Pages</h2><ul>{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul></nav>
+      <nav aria-label="Massages"><h2>Massages</h2><ul>{services.map((s) => <li><a href={`/services/#${s.id}`}>{s.name}</a></li>)}</ul></nav>
+      <nav aria-label="Areas"><h2>Areas</h2><ul>{areas.map((a) => <li><a href={`/service-areas/#${a.id}`}>{a.name}</a></li>)}<li><a href="/service-areas/#nationwide">Nationwide enquiries</a></li></ul></nav>
+    </div>
+    <p class="base">© {new Date().getFullYear()} {site.name}. Prices are in South African rand (ZAR). Appointments are subject to availability and are confirmed by reply.</p>
+  </div>
+</footer>

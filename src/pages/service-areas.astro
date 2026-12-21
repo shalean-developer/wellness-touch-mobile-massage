@@ -1,0 +1,49 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+import hero from '../assets/images/hero.jpg';
+import { areas } from '../data/areas';
+import { generalWhatsapp } from '../lib/booking';
+---
+<Layout title="Mobile Massage Areas: Cape Town, Stellenbosch, Somerset West" description="Mobile massage in Cape Town, the Southern Suburbs, Northern Suburbs, Stellenbosch and Somerset West. Ask about your suburb, or enquire from elsewhere in South Africa.">
+  <PageHead title="Where we bring massage" intro="Cape Town, its suburbs and the nearby Winelands and Helderberg. Ask us about anywhere else." image={hero} alt="Massage table set up in a green panelled room">
+    <div class="btns"><a class="btn gold" href="#enquire">Ask about your area</a></div>
+  </PageHead>
+  <section class="band">
+    <div class="wrap split wide-r top-align">
+      <div class="sticky" id="enquire"><form class="form" id="area-form" novalidate>
+        <h2>Is your area covered?</h2>
+        <p>Tell us your suburb or town and we will reply on WhatsApp.</p>
+        <noscript><p>This form needs JavaScript. Please <a href={generalWhatsapp}>message us on WhatsApp</a> instead.</p></noscript>
+        <div class="field"><label for="place">Suburb or town</label><input id="place" name="place" maxlength="100" autocomplete="address-level2" required aria-describedby="place-err" /><p class="err" id="place-err"></p></div>
+        <button class="btn" type="submit">Ask on WhatsApp</button>
+        <p id="area-done" role="status" hidden>Press send in WhatsApp to reach us. Did it not open? <a id="area-link" href={generalWhatsapp} target="_blank" rel="noopener">Open WhatsApp</a></p>
+      </form></div>
+      <div>
+        {areas.map((a) => (
+          <article class="service" style="grid-template-columns:minmax(0,1fr)" id={a.id}>
+            <div>
+              <h2>{a.name}</h2>
+              <p style="margin-top:14px">{a.body}</p>
+              <ul class="tags" aria-label={`Places in ${a.name}, as examples`}>{a.places.map((p) => <li>{p}</li>)}</ul>
+            </div>
+          </article>
+        ))}
+        <p class="note" style="margin-top:36px">The places listed are examples, not a full list.</p>
+      </div>
+    </div>
+  </section>
+  <section class="band dark" id="nationwide">
+    <div class="wrap split">
+      <div class="stack"><h2>Nationwide enquiries</h2><p class="lead">Planning a retreat, a wedding weekend or a company event elsewhere in South Africa? You are welcome to ask.</p></div>
+      <div class="stack"><p class="lead">We do not travel nationwide as standard. Each request depends on travel arrangements and availability, and we agree both with you before anything is confirmed.</p><p><a class="btn gold" href="#enquire">Send an enquiry</a></p></div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap stack">
+      <h2>Already in one of our areas?</h2>
+      <p class="lead">Choose a treatment and send your preferred date and time.</p>
+      <div class="btns"><a class="btn" href="/contact/#booking">Book a massage</a><a class="btn line" href="/pricing/">See prices</a></div>
+    </div>
+  </section>
+</Layout>

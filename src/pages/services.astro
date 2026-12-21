@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+import PriceRows from '../components/PriceRows.astro';
+import ContactBand from '../components/ContactBand.astro';
+import { extrasImage, services, type Service } from '../data/services';
+import { findOption } from '../data/pricing';
+
+const rows = (s: Service) => ({ group: findOption(s.options[0])!.group, options: s.options.map((id) => findOption(id)!.option) });
+const main = services.filter((s) => s.image);
+const addOns = services.filter((s) => !s.image);
+---
+<Layout title="Massage Services: Deep Tissue, Swedish, Reflexology | Cape Town" description="Compare deep tissue, Swedish, aromatherapy and reflexology massage in Cape Town, plus combos, foot soaks and add-ons. All offered at your home, hotel or work.">
+  <PageHead title="Our massage services" intro="Nine treatments, all offered at your home, hotel or workplace. Read what each one feels like, then choose your time." image={extrasImage.image} alt={extrasImage.alt} />
+  <section class="band">
+    <div class="wrap">
+      <nav class="jump" aria-label="Treatments on this page">{services.map((s) => <a href={`#${s.id}`}>{s.name}</a>)}</nav>
+      {main.map((s) => (
+        <article class="service" id={s.id}>
+          <div class="pic"><Image class="photo" src={s.image!} alt={s.alt!} widths={[480, 800, 1200]} sizes="(min-width: 860px) 46vw, 90vw" /></div>
+          <div>
+            <h2>{s.name}</h2>
+            <div class="stack" style="margin-top:16px">{s.body.map((p) => <p>{p}</p>)}</div>
+            <dl class="facts">
+              {s.pressure && <div><dt>Pressure</dt><dd>{s.pressure}</dd></div>}
+              <div><dt>Good for</dt><dd>{s.suits}</dd></div>
+            </dl>
+            <PriceRows {...rows(s)} book />
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+  <section class="band cream">
+    <div class="wrap">
+      <div class="head"><h2>Add a little more</h2><p class="lead">Short massages to add to your session.</p></div>
+      <div class="trio">
+        {addOns.map((s) => (
+          <article class="sheet" id={s.id}>
+            <h3>{s.name}</h3>
+            {s.body.map((p) => <p>{p}</p>)}
+            <p class="note">Good for: {s.suits.toLowerCase()}.</p>
+            <PriceRows {...rows(s)} />
+            <a class="btn line small" href={`/contact/?treatment=${s.options[0]}#booking`} data-treatment={s.options[0]}>Book<span class="vh"> {s.name}</span></a>
+          </article>
+        ))}
+      </div>
+      <p class="note more">Pregnant, injured, recovering from surgery or managing a medical condition? Tell us when you enquire, and check with your doctor if you are unsure whether massage is suitable for you.</p>
+    </div>
+  </section>
+  <ContactBand id="services-treatment" title="Found your massage?" />
+</Layout>

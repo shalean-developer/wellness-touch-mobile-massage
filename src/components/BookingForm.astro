@@ -1,0 +1,40 @@
+---
+import TreatmentSelect from './TreatmentSelect.astro';
+import { site, telHref } from '../data/site';
+import { generalWhatsapp } from '../lib/booking';
+---
+<noscript>
+  <p class="aside">The booking form needs JavaScript. You can still book on <a href={generalWhatsapp}>WhatsApp</a> or by calling <a href={telHref}>{site.phoneDisplay}</a>.</p>
+</noscript>
+<form class="form" id="booking-form" novalidate>
+  <fieldset>
+    <legend>Your massage</legend>
+    <TreatmentSelect id="treatment" error />
+    <div class="two">
+      <div class="field"><label for="date">Preferred date</label><input id="date" name="date" type="date" required aria-describedby="date-err" /><p class="err" id="date-err"></p></div>
+      <div class="field"><label for="time">Preferred time</label><input id="time" name="time" type="time" required aria-describedby="time-err" /><p class="err" id="time-err"></p></div>
+    </div>
+  </fieldset>
+  <hr />
+  <fieldset>
+    <legend>Your details</legend>
+    <div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" maxlength="100" required aria-describedby="name-err" /><p class="err" id="name-err"></p></div>
+    <div class="two">
+      <div class="field"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="24" required aria-describedby="phone-err" /><p class="err" id="phone-err"></p></div>
+      <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" maxlength="120" required aria-describedby="email-err" /><p class="err" id="email-err"></p></div>
+    </div>
+    <div class="field"><label for="address">Address or suburb</label><small id="address-hint">Your suburb is enough for now.</small><input id="address" name="address" autocomplete="street-address" maxlength="200" required aria-describedby="address-hint address-err" /><p class="err" id="address-err"></p></div>
+    <div class="field"><label for="notes">Additional information (optional)</label><small id="notes-hint">Pressure you like, add-ons, access to the building, or any health concern we should know about.</small><textarea id="notes" name="notes" maxlength="600" aria-describedby="notes-hint"></textarea></div>
+  </fieldset>
+  <p><strong>This is an enquiry, not a confirmed appointment.</strong> We confirm by reply, depending on availability.</p>
+  <button class="btn" type="submit">Continue on WhatsApp</button>
+  <p class="note">Your details go into a WhatsApp message that you send yourself. This website does not store them.</p>
+</form>
+<section class="sent" id="booking-sent" hidden aria-labelledby="sent-title">
+  <h2 id="sent-title" tabindex="-1">Now press send in WhatsApp</h2>
+  <p>Your message is ready. We receive it only once you press send, and your appointment is confirmed only when we reply and agree the details with you.</p>
+  <div class="btns"><a class="btn gold" id="sent-link" href={generalWhatsapp} target="_blank" rel="noopener">Open WhatsApp</a><button class="btn line" type="button" id="sent-copy">Copy message</button><button class="btn line" type="button" id="sent-edit">Edit details</button></div>
+  <p role="status" id="sent-status"></p>
+  <pre id="sent-text"></pre>
+  <p>No WhatsApp on this device? Call <a href={telHref}>{site.phoneDisplay}</a>.</p>
+</section>

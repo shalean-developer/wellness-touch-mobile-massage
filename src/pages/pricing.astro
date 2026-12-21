@@ -1,0 +1,30 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+import PriceRows from '../components/PriceRows.astro';
+import towels from '../assets/images/towels.jpg';
+import { priceList } from '../data/pricing';
+const column = (ids: string[]) => ids.map((id) => priceList.find((g) => g.id === id)!);
+const placed = ['deep-tissue-massage', 'aromatherapy', 'combos', 'swedish-massage', 'reflexology', 'add-ons', 'foot-soak-and-scrub'];
+// Any group added to the price list later still shows, at the end of the second column.
+const extra = priceList.filter((g) => !placed.includes(g.id));
+const columns = [column(placed.slice(0, 3)), [...column(placed.slice(3)), ...extra]];
+---
+<Layout title="Mobile Massage Prices Cape Town | Wellness Touch Price List" description="Full price list for mobile massage in Cape Town, in rand: deep tissue, Swedish, aromatherapy, reflexology, combos, add-ons and foot soaks. From R250.">
+  <PageHead title="Massage prices" intro="Every treatment and session length, in South African rand (ZAR)." image={towels} alt="Stack of cream and emerald towels with a small bowl of massage oil" />
+  <section class="band cream">
+    <div class="wrap">
+      <div class="sheets">
+        {columns.map((groups) => <div>{groups.map((g) => <section class="sheet"><h2>{g.name}</h2><PriceRows group={g} book /></section>)}</div>)}
+      </div>
+      <p class="note more">Prices are per listed treatment. Bookings outside our regular <a href="/service-areas/">service areas</a> depend on travel arrangements, which we discuss with you first. No payment is taken on this website.</p>
+    </div>
+  </section>
+  <section class="band dark deep">
+    <div class="wrap stack">
+      <h2>Not sure which to choose?</h2>
+      <p class="lead">Read what each massage feels like, or tell us what you are after and we will help you compare.</p>
+      <div class="btns"><a class="btn gold" href="/services/">Compare massages</a><a class="btn line" href="/contact/">Ask us</a></div>
+    </div>
+  </section>
+</Layout>

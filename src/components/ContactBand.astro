@@ -1,0 +1,25 @@
+---
+import TreatmentSelect from './TreatmentSelect.astro';
+import Icon from './Icon.astro';
+import { site, telHref } from '../data/site';
+import { generalWhatsapp } from '../lib/booking';
+interface Props { id: string; title?: string }
+const { id, title = 'Ready when you are' } = Astro.props;
+---
+<section class="band dark deep">
+  <div class="wrap split">
+    <div class="stack">
+      <h2>{title}</h2>
+      <p class="lead">Pick a massage to start your enquiry, or speak to us directly. Nothing is booked until we confirm it with you.</p>
+      <p><a class="phone" href={telHref}>{site.phoneDisplay}</a></p>
+      <div class="btns">
+        <a class="btn gold" href={generalWhatsapp} target="_blank" rel="noopener"><Icon name="chat" />Message on WhatsApp</a>
+        <a class="btn line" href={telHref}><Icon name="phone" />Call us</a>
+      </div>
+    </div>
+    <form class="form" action="/contact/#booking" method="get" data-quick>
+      <TreatmentSelect id={id} />
+      <button class="btn" type="submit">Continue booking</button>
+    </form>
+  </div>
+</section>

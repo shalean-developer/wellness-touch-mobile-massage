@@ -1,0 +1,16 @@
+---
+const paths = {
+  home: 'M3 11.5 12 4l9 7.5M5.5 9.8V20h13V9.8M10 20v-5.5h4V20',
+  hotel: 'M3 19V6m0 9h18v4M21 15v-2.5a3 3 0 0 0-3-3h-7V15M7 12.5a1.7 1.7 0 1 0 0-3.4 1.7 1.7 0 0 0 0 3.4',
+  work: 'M4 8h16v11H4zM9 8V5h6v3M4 13h16',
+  phone: 'M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 5.5 5.5l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A16 16 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2',
+  chat: 'M4 5h16v11.5h-8.5L7 20v-3.5H4zM8 9.5h8M8 12.5h5',
+  check: 'm5 12.5 4.5 4.5L19 7.5',
+  plus: 'M12 5v14M5 12h14',
+  menu: 'M4 7h16M4 12h16M4 17h16',
+  close: 'M6 6l12 12M18 6 6 18',
+} as const;
+interface Props { name: keyof typeof paths; class?: string }
+const { name, class: cls } = Astro.props;
+---
+<svg class:list={['icon', cls]} viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={paths[name]} /></svg>
