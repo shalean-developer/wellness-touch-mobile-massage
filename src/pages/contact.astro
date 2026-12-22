@@ -7,7 +7,7 @@ import { generalWhatsapp } from '../lib/booking';
 ---
 <Layout title="Book a Mobile Massage in Cape Town | Contact Wellness Touch" description="Send a booking enquiry on WhatsApp, or call 075 448 1780. Choose your massage, preferred date and time, and we will reply to confirm availability.">
   <section class="band cream">
-    <div class="wrap split wide-r top-align">
+    <div class="wrap split wide-r top-align booking">
       <div class="stack">
         <h1>Book your massage</h1>
         <p class="lead">Fill in the form and it writes a WhatsApp message for you to send. Prefer to talk? Call or message us directly.</p>
@@ -16,14 +16,16 @@ import { generalWhatsapp } from '../lib/booking';
           <a class="btn" href={generalWhatsapp} target="_blank" rel="noopener"><Icon name="chat" />Message on WhatsApp</a>
           <a class="btn line" href={telHref}><Icon name="phone" />Call us</a>
         </div>
-        <h2 style="font-size:1.6rem;margin-top:1.6em">After you send your enquiry</h2>
+      </div>
+      <div class="form-side"><h2 class="vh">Booking enquiry</h2><BookingForm /></div>
+      <div>
+        <h2 style="font-size:1.6rem">After you send your enquiry</h2>
         <ul class="why" style="margin-top:18px">
           <li><Icon name="check" /><b>We read it</b><span>We check your date, time and area.</span></li>
           <li><Icon name="check" /><b>We reply on WhatsApp</b><span>If your first choice is not available, we can look at other times with you.</span></li>
           <li><Icon name="check" /><b>We confirm together</b><span>Your appointment is set only once we have agreed the details.</span></li>
         </ul>
       </div>
-      <div id="booking"><h2 class="vh">Booking enquiry</h2><BookingForm /></div>
     </div>
   </section>
   <section class="band">

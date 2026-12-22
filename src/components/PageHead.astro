@@ -1,10 +1,10 @@
 ---
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-interface Props { title: string; intro: string; image: ImageMetadata; alt: string }
-const { title, intro, image, alt } = Astro.props;
+interface Props { title: string; intro: string; image: ImageMetadata; alt: string; /** Show the bottom of the photo, where the hands are. */ low?: boolean }
+const { title, intro, image, alt, low = false } = Astro.props;
 ---
-<section class="phead">
+<section class:list={['phead', { low }]}>
   <div class="copy"><h1>{title}</h1><p class="lead">{intro}</p><slot /></div>
-  <div class="pic"><Image src={image} alt={alt} widths={[480, 800, 1200]} sizes="(min-width: 860px) 48vw, 100vw" loading="eager" fetchpriority="high" /></div>
+  <div class="pic"><Image src={image} alt={alt} widths={[640, 960, 1200]} sizes="100vw" loading="eager" fetchpriority="high" /></div>
 </section>

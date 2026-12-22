@@ -3,6 +3,13 @@ import { areaMessage, bookingMessage, clean, todayInSA, validateBooking, whatsap
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T | null;
 document.documentElement.classList.add('js');
 
+/* The skip link moves focus itself, so the address stays clean */
+document.querySelector('.skip')?.addEventListener('click', (e) => {
+  e.preventDefault();
+  $('main')?.focus();
+  $('main')?.scrollIntoView();
+});
+
 /* Mobile navigation */
 const menu = document.querySelector<HTMLButtonElement>('.menu');
 const nav = $('nav');
@@ -11,8 +18,10 @@ const setMenu = (open: boolean) => {
   nav?.classList.toggle('on', open);
 };
 menu?.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
-nav?.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) setMenu(false); });
+nav?.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) { setMenu(false); (document.activeElement as HTMLElement | null)?.blur(); } });
 document.addEventListener('keydown', (e) => {
+  // Escape also closes an open drop-down list by moving focus back to its page link.
+  if (e.key === 'Escape') (document.activeElement?.closest('.list')?.previousElementSibling as HTMLElement | null | undefined)?.focus();
   if (e.key === 'Escape' && menu?.getAttribute('aria-expanded') === 'true') { setMenu(false); menu.focus(); }
 });
 document.addEventListener('click', (e) => { if (!(e.target as Element).closest('.top')) setMenu(false); });
@@ -43,7 +52,13 @@ const pick = (id: string | null) => {
   treatment.value = id;
   showPrice(treatment);
 };
-pick(new URLSearchParams(location.search).get('treatment'));
+const wanted = new URLSearchParams(location.search).get('treatment');
+if (wanted) {
+  pick(wanted);
+  // The choice is in the form now, so the address can go back to its short form.
+  history.replaceState(history.state, '', location.pathname);
+}
+
 
 if (form && sent) {
   const fields = ['treatment', 'date', 'time', 'name', 'phone', 'email', 'address', 'notes'] as const;

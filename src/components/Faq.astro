@@ -1,7 +1,9 @@
 ---
 import Icon from './Icon.astro';
 import { faqs } from '../data/faqs';
+interface Props { items?: { q: string; a: string }[] }
+const { items = faqs } = Astro.props;
 ---
 <div class="faq">
-  {faqs.map((f) => <details><summary>{f.q}<Icon name="plus" /></summary><p>{f.a}</p></details>)}
+  {items.map((f) => <details><summary>{f.q}<Icon name="plus" /></summary><p>{f.a}</p></details>)}
 </div>

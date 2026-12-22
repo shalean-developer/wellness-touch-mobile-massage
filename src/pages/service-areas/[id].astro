@@ -1,0 +1,51 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHead from '../../components/PageHead.astro';
+import ContactBand from '../../components/ContactBand.astro';
+import Icon from '../../components/Icon.astro';
+import bedroom from '../../assets/images/setup-bedroom-wide.jpg';
+import deck from '../../assets/images/setup-deck.jpg';
+import hotel from '../../assets/images/setup-hotel.jpg';
+import { areas } from '../../data/areas';
+import { services } from '../../data/services';
+import { findOption, formatPrice } from '../../data/pricing';
+import { breadcrumbSchema } from '../../lib/schema';
+
+export const getStaticPaths = () => areas.map((a, i) => ({ params: { id: a.id }, props: { a, i } }));
+const { a, i } = Astro.props;
+const photos = [
+  { src: bedroom, alt: 'Massage table set up with towels and oil in a guest room' },
+  { src: hotel, alt: 'Massage table covered with towels and white linen in a bright room' },
+  { src: deck, alt: 'Massage table with clean towels set up on an outdoor deck' },
+];
+const photo = photos[i % photos.length]!;
+const from = (ids: string[]) => Math.min(...ids.map((id) => findOption(id)!.option.price));
+const others = areas.filter((x) => x.id !== a.id);
+---
+<Layout title={`Mobile Massage ${a.name} | Wellness Touch`} description={a.description} schema={[breadcrumbSchema([{ name: 'Service areas', path: '/service-areas/' }, { name: a.name, path: `/service-areas/${a.id}/` }])]}>
+  <PageHead title={`Mobile massage in ${a.name}`} intro={a.short} image={photo.src} alt={photo.alt}>
+    <div class="btns"><a class="btn gold" href="/contact/">Book a massage</a><a class="btn line" href="/pricing/">See prices</a></div>
+  </PageHead>
+  <section class="band">
+    <div class="wrap split top-align">
+      <div class="stack"><h2>Massage where you are</h2><p>{a.body}</p>{a.more.map((p) => <p>{p}</p>)}</div>
+      <div><h2>Places we can come to</h2><ul class="tags" aria-label={`Places in ${a.name}, as examples`}>{a.places.map((p) => <li>{p}</li>)}</ul><p class="note" style="margin-top:18px">These are examples. If your suburb is not here, <a href="/service-areas/">ask whether we cover it</a>.</p>
+      <h2 style="margin-top:1.2em">Before we visit</h2><ul class="why">{a.tips.map((t) => <li><Icon name="check" /><span>{t}</span></li>)}</ul></div>
+    </div>
+  </section>
+  <section class="band cream">
+    <div class="wrap">
+      <div class="head mid"><h2>Massages you can book in {a.name}</h2></div>
+      <div class="extras" style="margin-top:0">
+        {services.map((s) => <a href={`/services/${s.id}/`}><b>{s.name}</b><small>{s.summary}</small><em>{s.options.length > 1 ? 'from ' : ''}{formatPrice(from(s.options))}</em></a>)}
+      </div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <div class="head mid"><h2>Other areas we serve</h2></div>
+      <nav class="jump mid" aria-label="Other areas">{others.map((x) => <a href={`/service-areas/${x.id}/`}>{x.name}</a>)}</nav>
+    </div>
+  </section>
+  <ContactBand id={`book-${a.id}`} title={`Book a massage in ${a.name}`} />
+</Layout>

@@ -2,13 +2,13 @@
 import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import PageHead from '../components/PageHead.astro';
-import stool from '../assets/images/stool.jpg';
-import towels from '../assets/images/towels.jpg';
+import bedroom from '../assets/images/setup-bedroom-wide.jpg';
+import linen from '../assets/images/setup-linen.jpg';
 import { site } from '../data/site';
 ---
 <Layout title="About Wellness Touch | Mobile Massage in Cape Town" description="Wellness Touch brings massage to homes, hotels and workplaces around Cape Town. Read about our approach, our mission and what you can expect when you book.">
-  <PageHead title="About Wellness Touch" intro="We believe a good massage should fit around your day, not the other way round." image={stool} alt="Massage oils and a lit candle on a small wooden table">
-    <div class="btns"><a class="btn gold" href="/contact/#booking">Book a massage</a><a class="btn line" href="/services/">See our massages</a></div>
+  <PageHead title="About Wellness Touch" intro="We believe a good massage should fit around your day, not the other way round." image={bedroom} alt="Massage table set up with towels and oil in a guest room">
+    <div class="btns"><a class="btn gold" href="/contact/">Book a massage</a><a class="btn line" href="/services/">See our massages</a></div>
   </PageHead>
   <section class="band">
     <div class="wrap split top-align">
@@ -26,7 +26,7 @@ import { site } from '../data/site';
   </section>
   <section class="band cream">
     <div class="wrap split">
-      <Image class="photo" src={towels} alt="Stack of cream and emerald towels with a small bowl of massage oil" widths={[480, 800, 1200]} sizes="(min-width: 860px) 46vw, 90vw" />
+      <Image class="photo" src={linen} alt="Massage table made up with clean cream and white towels" widths={[480, 800, 1200]} sizes="(min-width: 860px) 46vw, 90vw" />
       <div class="stack">
         <h2>How we approach a session</h2>
         <p>It starts before the appointment. Tell us what you would like, where you feel tight, and anything about your health that matters. If you are unsure which massage to pick, ask and we will help you compare them.</p>
@@ -55,7 +55,7 @@ import { site } from '../data/site';
     <div class="wrap stack">
       <h2>Find what suits you</h2>
       <p class="lead">Compare the treatments, look at the prices, or go straight to the booking form.</p>
-      <div class="btns"><a class="btn" href="/contact/#booking">Book a massage</a><a class="btn line" href="/pricing/">See prices</a><a class="btn line" href="/service-areas/">Check your area</a></div>
+      <div class="btns"><a class="btn" href="/contact/">Book a massage</a><a class="btn line" href="/pricing/">See prices</a><a class="btn line" href="/service-areas/">Check your area</a></div>
     </div>
   </section>
 </Layout>

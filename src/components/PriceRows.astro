@@ -9,7 +9,7 @@ const { group, options = group.options, book = false } = Astro.props;
       <span class="what">{optionTitle(group, o)}</span>
       {optionNote(group, o) && <span class="note">{optionNote(group, o)}</span>}
       <span class="price">{formatPrice(o.price)}</span>
-      {book && <a class="btn line small" href={`/contact/?treatment=${o.id}#booking`} data-treatment={o.id}>Book<span class="vh"> {group.name}, {optionTitle(group, o)}</span></a>}
+      {book && <a class="btn line small" href={`/contact/?treatment=${o.id}`} data-treatment={o.id}>Book<span class="vh"> {group.name}, {optionTitle(group, o)}</span></a>}
     </li>
   ))}
 </ul>

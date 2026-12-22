@@ -8,7 +8,7 @@ import Footer from '../components/Footer.astro';
 import Icon from '../components/Icon.astro';
 import { nav, site } from '../data/site';
 import { generalWhatsapp } from '../lib/booking';
-import { businessSchema, breadcrumbSchema } from '../lib/schema';
+import { businessSchema, breadcrumbSchema, websiteSchema } from '../lib/schema';
 
 interface Props { title: string; description: string; schema?: object[]; noindex?: boolean }
 const { title, description, schema = [], noindex = false } = Astro.props;
@@ -16,7 +16,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const og = new URL('/og-image.jpg', Astro.site).href;
 const here = nav.find((n) => n.href === Astro.url.pathname);
 const data = noindex ? [] : [
-  ...(here?.href === '/' ? [businessSchema()] : here ? [breadcrumbSchema(here.label, canonical)] : []),
+  ...(here?.href === '/' ? [websiteSchema(), businessSchema()] : here ? [breadcrumbSchema([{ name: here.label, path: here.href }])] : []),
   ...schema,
 ];
 // Escaping "<" keeps any text in the data from closing the script element.

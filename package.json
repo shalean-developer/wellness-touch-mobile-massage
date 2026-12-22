@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "build:subfolder": "node scripts/build-subfolder.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "lint": "eslint .",

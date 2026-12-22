@@ -3,7 +3,7 @@ export const site = {
   name: 'Wellness Touch Mobile Massages',
   shortName: 'Wellness Touch',
   tagline: 'Relax • Rebalance • Rejuvenate',
-  url: 'https://www.wellnesstouch.co.za',
+  url: 'https://www.mobilewellnesstouch.co.za',
   phoneDisplay: '075 448 1780',
   /** International format without the plus sign, as wa.me links need it. */
   phoneIntl: '27754481780',
@@ -22,6 +22,6 @@ export const nav = [
 
 /**
  * Genuine client reviews only, published with the client's permission.
- * While this list is empty the homepage shows a clearly labelled placeholder.
+ * While this list is empty the homepage leaves the reviews section out.
  */
 export const testimonials: { quote: string; name: string; area?: string }[] = [];

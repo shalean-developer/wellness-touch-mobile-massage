@@ -1,0 +1,59 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHead from '../../components/PageHead.astro';
+import PriceRows from '../../components/PriceRows.astro';
+import ContactBand from '../../components/ContactBand.astro';
+import Faq from '../../components/Faq.astro';
+import Icon from '../../components/Icon.astro';
+import { services } from '../../data/services';
+import { details } from '../../data/service-details';
+import { findOption } from '../../data/pricing';
+import { breadcrumbSchema, faqSchema, serviceSchema } from '../../lib/schema';
+
+export const getStaticPaths = () => services.map((s) => ({ params: { id: s.id }, props: { s } }));
+const { s } = Astro.props;
+const d = details[s.id]!;
+const group = findOption(s.options[0]!)!.group;
+const options = s.options.map((id) => findOption(id)!.option);
+const image = s.image ? { src: s.image, alt: s.alt! } : d.image!;
+const others = services.filter((x) => x.id !== s.id);
+const path = `/services/${s.id}/`;
+---
+<Layout title={d.title} description={d.description} schema={[breadcrumbSchema([{ name: 'Services', path: '/services/' }, { name: s.name, path }]), serviceSchema(s.name, d.description, path, group, options), faqSchema(d.faqs)]}>
+  <PageHead title={`${s.name} in Cape Town`} intro={s.summary} image={image.src} alt={image.alt} low={['deep-tissue-massage', 'swedish-massage', 'reflexology'].includes(s.id)}>
+    <div class="btns"><a class="btn gold" href={`/contact/?treatment=${s.options[0]}`} data-treatment={s.options[0]}>Book now</a></div>
+  </PageHead>
+  <section class="band">
+    <div class="wrap split top-align">
+      <div>
+        <h2>What it is</h2>
+        <div class="stack" style="margin-top:16px">{s.body.map((p) => <p>{p}</p>)}</div>
+        <dl class="facts">
+          {s.pressure && <div><dt>Pressure</dt><dd>{s.pressure}</dd></div>}
+          <div><dt>Good for</dt><dd>{s.suits}</dd></div>
+        </dl>
+      </div>
+      <div class="sheet"><h2>Prices</h2><PriceRows group={group} options={options} book /></div>
+    </div>
+  </section>
+  <section class="band cream">
+    <div class="wrap split top-align">
+      <div class="stack"><h2>How the session goes</h2>{d.session.map((p) => <p>{p}</p>)}</div>
+      <div><h2>Good to know</h2><ul class="why">{d.tips.map((t) => <li><Icon name="check" /><span>{t}</span></li>)}</ul></div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap narrow">
+      <div class="head mid"><h2>Common questions</h2></div>
+      <Faq items={d.faqs} />
+      <p class="note more">Pregnant, injured, recovering from surgery or managing a medical condition? Tell us when you enquire, and check with your doctor if you are unsure whether massage is suitable for you.</p>
+    </div>
+  </section>
+  <section class="band flush">
+    <div class="wrap">
+      <div class="head mid"><h2>Our other massages</h2></div>
+      <nav class="jump mid" aria-label="Other massages">{others.map((x) => <a href={`/services/${x.id}/`}>{x.name}</a>)}</nav>
+    </div>
+  </section>
+  <ContactBand id={`book-${s.id}`} title={`Book your ${s.name.toLowerCase().replace('swedish', 'Swedish')}`} />
+</Layout>

@@ -1,9 +1,9 @@
 import type { ImageMetadata } from 'astro';
-import cradle from '../assets/images/cradle.jpg';
-import towels from '../assets/images/towels.jpg';
+import deepTissue from '../assets/images/deep-tissue.jpg';
+import swedish from '../assets/images/swedish.jpg';
 import oils from '../assets/images/oils.jpg';
-import roller from '../assets/images/roller.jpg';
-import throwImg from '../assets/images/throw.jpg';
+import reflexology from '../assets/images/reflexology.jpg';
+import linen from '../assets/images/setup-linen.jpg';
 import foot from '../assets/images/foot.jpg';
 import balm from '../assets/images/balm.jpg';
 
@@ -33,8 +33,8 @@ export const services: Service[] = [
     pressure: 'Firm, adjusted as you go',
     suits: 'Desk-bound shoulders, active people, and anyone who finds light massage too gentle',
     options: ['deep-tissue-45', 'deep-tissue-60', 'deep-tissue-90'],
-    image: cradle,
-    alt: 'Massage table with a face cradle, cream linen and rolled towels beside a green panelled wall',
+    image: deepTissue,
+    alt: 'Therapist in black using firm pressure across the upper back',
   },
   {
     id: 'swedish-massage',
@@ -47,8 +47,8 @@ export const services: Service[] = [
     pressure: 'Light to medium',
     suits: 'First-timers, slow evenings, and anyone who simply wants to relax',
     options: ['swedish-45', 'swedish-60', 'swedish-90'],
-    image: towels,
-    alt: 'Stack of cream and emerald towels with a small bowl of massage oil',
+    image: swedish,
+    alt: 'Therapist in black using both hands in long strokes down the back',
   },
   {
     id: 'aromatherapy',
@@ -75,8 +75,8 @@ export const services: Service[] = [
     pressure: 'Medium, focused on the feet',
     suits: 'Long days standing, travellers, and people who prefer a foot treatment to a body massage',
     options: ['reflexology-45', 'reflexology-60'],
-    image: roller,
-    alt: 'Wooden foot roller on a table with rolled towels and a bowl of oil',
+    image: reflexology,
+    alt: 'Therapist pressing the top of a foot with both thumbs',
   },
   {
     id: 'massage-combinations',
@@ -87,8 +87,8 @@ export const services: Service[] = [
     ],
     suits: 'Anyone torn between a foot massage and a back massage',
     options: ['combo-foot30-back30', 'combo-foot45-back45', 'combo-foot30-body60'],
-    image: throwImg,
-    alt: 'Massage table dressed in cream linen with an emerald throw and rolled towels in afternoon light',
+    image: linen,
+    alt: 'Massage table made up with clean cream and white towels',
   },
   {
     id: 'hand-massage',

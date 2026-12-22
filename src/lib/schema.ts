@@ -1,6 +1,6 @@
 import { areas } from '../data/areas';
 import { faqs } from '../data/faqs';
-import { optionLabel, priceList } from '../data/pricing';
+import { optionLabel, priceList, type PriceGroup, type PriceOption } from '../data/pricing';
 import { site } from '../data/site';
 
 /** Verified details only: no address, hours, ratings or registration number are claimed. */
@@ -27,19 +27,42 @@ export const businessSchema = () => ({
   ),
 });
 
-export const breadcrumbSchema = (label: string, url: string) => ({
+/** Tells search engines which name to show for the site. */
+export const websiteSchema = () => ({
   '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
-    { '@type': 'ListItem', position: 2, name: label, item: url },
-  ],
+  '@type': 'WebSite',
+  '@id': `${site.url}/#website`,
+  name: site.name,
+  alternateName: site.shortName,
+  url: `${site.url}/`,
+  inLanguage: 'en-ZA',
+  publisher: { '@id': `${site.url}/#business` },
 });
 
-export const faqSchema = () => ({
+/** Pages after the homepage, in order, ending with the current one. */
+export const breadcrumbSchema = (trail: { name: string; path: string }[]) => ({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [{ name: 'Home', path: '/' }, ...trail].map((t, i) => ({
+    '@type': 'ListItem', position: i + 1, name: t.name, item: `${site.url}${t.path}`,
+  })),
+});
+
+export const serviceSchema = (name: string, description: string, path: string, group: PriceGroup, options: PriceOption[]) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name,
+  description,
+  url: `${site.url}${path}`,
+  provider: { '@id': `${site.url}/#business`, '@type': 'HealthAndBeautyBusiness', name: site.name, url: `${site.url}/` },
+  areaServed: areas.map((a) => ({ '@type': 'Place', name: `${a.name}, Western Cape, South Africa` })),
+  offers: options.map((o) => ({ '@type': 'Offer', name: optionLabel(group, o), price: o.price, priceCurrency: 'ZAR' })),
+});
+
+export const faqSchema = (items = faqs) => ({
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: faqs.map((f) => ({
+  mainEntity: items.map((f) => ({
     '@type': 'Question',
     name: f.q,
     acceptedAnswer: { '@type': 'Answer', text: f.a },

@@ -57,11 +57,15 @@ scripts/           check of the built site: links, anchors, headings, metadata
 1. In Cloudflare, create a Pages project from this repository.
 2. Build command `npm run build`, output directory `dist`, environment variable `NODE_VERSION` = `22.23.4`.
 3. Test the temporary address Cloudflare gives you, including a real WhatsApp enquiry from a phone.
-4. Add `www.wellnesstouch.co.za` as a custom domain, and redirect `wellnesstouch.co.za` to it.
+4. Use `www.mobilewellnesstouch.co.za` as the main address (the preferred domain in Plesk), and redirect `mobilewellnesstouch.co.za` to it.
 5. Change the DNS records at your domain registrar only when you are ready to go live. Leave any mail (MX) records alone.
-6. After launch, add the site to Google Search Console and submit `https://www.wellnesstouch.co.za/sitemap-index.xml`.
+6. After launch, add the site to Google Search Console and submit `https://www.mobilewellnesstouch.co.za/sitemap-index.xml`.
 
-For ordinary cPanel hosting, upload the *contents* of `dist/` to `public_html`. `_headers` has no effect there, so set HTTPS redirects and security headers in the hosting panel.
+For ordinary cPanel hosting, upload the *contents* of `dist/` to `public_html`. Include the hidden `.htaccess` file, which holds the security headers, caching and the 404 page. Set the HTTPS and `www` redirects in the hosting panel.
+
+### Test copy in a subfolder
+
+`npm run build:subfolder -- /b/` makes a copy in `dist-subfolder/` for an address such as `https://dev.example.com/b/`. Upload its contents to that folder. Search engines are asked not to index it.
 
 ## Needs business confirmation
 
@@ -70,7 +74,7 @@ For ordinary cPanel hosting, upload the *contents* of `dist/` to `public_html`. 
 - Payment methods, cancellation terms, any travel fee, and the hours in which appointments are offered.
 - Which treatments are really the most popular. The homepage features deep tissue, Swedish, aromatherapy and reflexology.
 - The example suburbs in `src/data/areas.ts`.
-- Real client reviews, with permission. The homepage shows a labelled placeholder until then.
+- Real client reviews, with permission. The homepage leaves the section out until then.
 - A physical address or Google Business Profile, if one should be published. None is claimed in the structured data.
 - The logo, if an approved one already exists. The mark in `src/components/Mark.astro` and `public/` was made for this site.
 

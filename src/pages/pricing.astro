@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import PageHead from '../components/PageHead.astro';
 import PriceRows from '../components/PriceRows.astro';
-import towels from '../assets/images/towels.jpg';
+import hotel from '../assets/images/setup-hotel.jpg';
 import { priceList } from '../data/pricing';
 const column = (ids: string[]) => ids.map((id) => priceList.find((g) => g.id === id)!);
 const placed = ['deep-tissue-massage', 'aromatherapy', 'combos', 'swedish-massage', 'reflexology', 'add-ons', 'foot-soak-and-scrub'];
@@ -11,7 +11,7 @@ const extra = priceList.filter((g) => !placed.includes(g.id));
 const columns = [column(placed.slice(0, 3)), [...column(placed.slice(3)), ...extra]];
 ---
 <Layout title="Mobile Massage Prices Cape Town | Wellness Touch Price List" description="Full price list for mobile massage in Cape Town, in rand: deep tissue, Swedish, aromatherapy, reflexology, combos, add-ons and foot soaks. From R250.">
-  <PageHead title="Massage prices" intro="Every treatment and session length, in South African rand (ZAR)." image={towels} alt="Stack of cream and emerald towels with a small bowl of massage oil" />
+  <PageHead title="Massage prices" intro="Every treatment and session length, in South African rand (ZAR)." image={hotel} alt="Massage table covered with towels and white linen in a bright room" />
   <section class="band cream">
     <div class="wrap">
       <div class="sheets">

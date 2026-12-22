@@ -1,0 +1,22 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site, telHref } from '../data/site';
+import { generalWhatsapp } from '../lib/booking';
+---
+<Layout title="Privacy Notice | Wellness Touch Mobile Massages" description="What happens to the details you enter on the Wellness Touch website, how your WhatsApp enquiry is used, and how to ask us to see, correct or delete them.">
+  <section class="band">
+    <div class="wrap stack" style="max-width:820px;margin-inline:auto">
+      <h1>Privacy notice</h1>
+      <p class="lead">This page explains what happens to your details when you enquire about a massage.</p>
+      <h2>On this website</h2>
+      <p>The booking form does not send or save your details. It writes a WhatsApp message on your own device, and nothing reaches us until you press send. The site has no accounts, no payments, no advertising and no tracking cookies. Like any website, the hosting server may keep standard technical records, such as an internet address and the time of a visit.</p>
+      <h2>When you send an enquiry</h2>
+      <p>We receive what is in the message: your name, contact details, address or suburb, the massage and time you would like, and anything you add about your health or access to the building. We use it to answer you and plan your appointment.</p>
+      <p>Please share health information only where it matters for your massage. You can also tell us by phone instead.</p>
+      <p>Messages travel through WhatsApp, which has its own privacy policy.</p>
+      <h2>Your rights</h2>
+      <p>Under South Africa’s Protection of Personal Information Act (POPIA), you can ask what details we hold about you, and ask us to correct or delete them. <a class="textlink" href={generalWhatsapp} target="_blank" rel="noopener">Message us on WhatsApp</a> or call <a class="textlink" href={telHref}>{site.phoneDisplay}</a>.</p>
+      <p>If you are not satisfied with our answer, you can complain to the Information Regulator of South Africa.</p>
+    </div>
+  </section>
+</Layout>

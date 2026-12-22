@@ -3,7 +3,7 @@ import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 const root = 'dist';
-const origin = 'https://www.wellnesstouch.co.za';
+const origin = 'https://www.mobilewellnesstouch.co.za';
 const files = readdirSync(root, { recursive: true }).map(String).filter((f) => f.endsWith('.html'));
 const problems = [];
 const pages = new Map(files.map((f) => [`/${f.replaceAll('\\', '/')}`.replace(/index\.html$/, ''), readFileSync(join(root, f), 'utf8')]));
@@ -32,6 +32,7 @@ for (const [path, html] of pages) {
   for (const raw of refs) {
     const ref = raw.replaceAll('&amp;', '&').replaceAll('&#38;', '&');
     links++;
+    if (ref.includes('#') && ref !== '#main') bad(`address with # in it: ${ref}`);
     if (ref.startsWith('tel:')) { if (ref !== 'tel:+27754481780') bad(`wrong phone link ${ref}`); continue; }
     if (ref.startsWith('https://wa.me/')) { if (!ref.startsWith('https://wa.me/27754481780?text=')) bad(`wrong WhatsApp link ${ref}`); continue; }
     const url = new URL(ref, origin + path);

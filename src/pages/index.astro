@@ -4,28 +4,26 @@ import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
 import Faq from '../components/Faq.astro';
 import ContactBand from '../components/ContactBand.astro';
-import hero from '../assets/images/hero.jpg';
-import heroNarrow from '../assets/images/hero-narrow.jpg';
-import stool from '../assets/images/stool.jpg';
-import throwImg from '../assets/images/throw.jpg';
+import heroWide from '../assets/images/hero-room.jpg';
+import heroTall from '../assets/images/setup-bedroom.jpg';
+import homeVisit from '../assets/images/home-visit.jpg';
+import deck from '../assets/images/setup-deck.jpg';
 import { services } from '../data/services';
 import { areas } from '../data/areas';
-import { findOption, formatDuration, formatPrice } from '../data/pricing';
+import { findOption, formatDuration, formatPrice, priceList } from '../data/pricing';
 import { site, testimonials } from '../data/site';
-import { generalWhatsapp } from '../lib/booking';
 import { faqSchema } from '../lib/schema';
 
-// One picture with two crops, so each device downloads only the one it shows.
-const wide = await getImage({ src: hero, format: 'webp', widths: [960, 1440, 2000] });
-const narrow = await getImage({ src: heroNarrow, format: 'webp', widths: [480, 800, 1000] });
-
-const service = (id: string) => services.find((s) => s.id === id)!;
-/** Edit these two lists to change what the homepage features. */
-const popular = ['deep-tissue-massage', 'swedish-massage', 'aromatherapy', 'reflexology'].map(service);
-const featuredIds = ['deep-tissue-60', 'swedish-60', 'aromatherapy-60', 'reflexology-60', 'combo-foot30-body60', 'foot-soak-20'];
-const others = services.filter((s) => !popular.includes(s));
-const featured = featuredIds.map((id) => findOption(id)!);
-const oneHour = (s: (typeof services)[number]) => s.options.map((id) => findOption(id)!.option).find((o) => o.minutes === 60)!;
+const wide = await getImage({ src: heroWide, widths: [960, 1280, 1680], format: 'webp' });
+const tall = await getImage({ src: heroTall, widths: [640, 850, 1050], format: 'webp' });
+/** Massages with a picture get a card. The rest are listed below the cards. */
+const main = services.filter((s) => s.image);
+const line = (group: string, o: { minutes: number; detail: string }) => {
+  if (group === 'combos') return o.detail;
+  if (group === 'add-ons') return `${o.detail}, ${formatDuration(o.minutes)}`;
+  return [formatDuration(o.minutes), o.detail.toLowerCase()].filter(Boolean).join(', ');
+};
+const others = services.filter((s) => !s.image);
 const from = (s: (typeof services)[number]) => Math.min(...s.options.map((id) => findOption(id)!.option.price));
 ---
 <Layout
@@ -34,133 +32,123 @@ const from = (s: (typeof services)[number]) => Math.min(...s.options.map((id) =>
   schema={[faqSchema()]}
 >
   <section class="hero">
-    <div class="copy">
-      <div class="inner">
-        <h1>Mobile massage in Cape Town, wherever you unwind</h1>
-        <p class="lead">Professional massage at your home, hotel or workplace. Choose a treatment, see the price and send your enquiry on WhatsApp.</p>
-        <div class="btns">
-          <a class="btn gold" href="/contact/#booking">Book a massage</a>
-          <a class="btn line" href="/pricing/">See prices</a>
-        </div>
-        <p class="tag">{site.tagline}</p>
-      </div>
-    </div>
     <picture>
-      <source media="(min-width: 860px)" type="image/webp" srcset={wide.srcSet.attribute} sizes="100vw" width={wide.attributes.width} height={wide.attributes.height} />
-      <img src={narrow.src} srcset={narrow.srcSet.attribute} sizes="100vw" width={narrow.attributes.width} height={narrow.attributes.height} alt="Massage table with cream linen, an emerald throw and rolled towels in a sunlit green room" fetchpriority="high" />
+      <source media="(max-width: 700px)" srcset={tall.srcSet.attribute} sizes="100vw" />
+      <img src={wide.src} srcset={wide.srcSet.attribute} sizes="100vw" width={heroWide.width} height={heroWide.height} alt="Massage table set up with towels and oil in a guest room, beside two armchairs" fetchpriority="high" />
     </picture>
+    <div class="copy">
+      <h1>Mobile massage in Cape&nbsp;Town, wherever you unwind</h1>
+      <p class="lead">Professional massage at your home, hotel or workplace. Choose a treatment, see the price and send your enquiry on WhatsApp.</p>
+      <p class="tag">{site.tagline}</p>
+      <a class="btn gold big" href="/contact/">Book your massage now</a>
+    </div>
   </section>
 
   <section class="band">
-    <div class="wrap split">
-      <div>
-        <h2>The massage comes to you</h2>
-        <p class="lead" style="margin-top:18px">{site.name} brings massage appointments to people in and around Cape Town. You stay where you are comfortable, and when it ends there is no drive home.</p>
-        <ul class="places">
-          <li><Icon name="home" /><div><b>At home</b><span>Your own space, and your own sofa straight afterwards.</span></div></li>
-          <li><Icon name="hotel" /><div><b>At your hotel</b><span>For visitors, business trips and weekends away.</span></div></li>
-          <li><Icon name="work" /><div><b>At work</b><span>A proper break in the day for you or your team.</span></div></li>
-        </ul>
-        <p class="more"><a class="textlink" href="/about/">More about Wellness Touch</a></p>
+    <div class="wrap">
+      <div class="head mid"><h2>The massage comes to you</h2><p class="lead">At your home, your hotel or your workplace.</p></div>
+      <div class="split">
+        <div>
+          <p class="lead">{site.name} brings massage appointments to people in and around Cape Town. You stay where you are comfortable, and when it ends there is no drive home.</p>
+          <ul class="places">
+            <li><Icon name="home" /><div><b>At home</b><span>Your own space, and your own sofa straight afterwards.</span></div></li>
+            <li><Icon name="hotel" /><div><b>At your hotel</b><span>For visitors, business trips and weekends away.</span></div></li>
+            <li><Icon name="work" /><div><b>At work</b><span>A proper break in the day for you or your team.</span></div></li>
+          </ul>
+        </div>
+        <Image class="photo" src={homeVisit} alt="Therapist giving a back massage on a portable table in a client's living room" widths={[480, 800, 1200]} sizes="(min-width: 860px) 46vw, 90vw" />
       </div>
-      <Image class="photo" src={stool} alt="Massage oils and a lit candle on a small wooden table" widths={[480, 800, 1200]} sizes="(min-width: 860px) 46vw, 90vw" />
+      <p class="more mid"><a class="btn gold big" href="/contact/">Choose a treatment and book</a></p>
     </div>
   </section>
 
-  <section class="band cream">
+  <section class="band flush">
     <div class="wrap">
-      <div class="head"><h2>Popular treatments</h2><p class="lead">Four ways to spend an hour. Shorter and longer sessions are on the price list.</p></div>
-      <div class="cards four">
-        {popular.map((s) => (
+      <div class="head mid"><h2>Find the right massage for you</h2><p class="lead">Every treatment can come to your door.</p></div>
+      <div class="cards pair">
+        {main.map((s) => (
           <article class="card">
-            <Image src={s.image!} alt={s.alt!} widths={[360, 600, 900]} sizes="(min-width: 1100px) 290px, (min-width: 600px) 45vw, 90vw" />
+            <Image src={s.image!} alt={s.alt!} widths={[360, 600, 900]} sizes="(min-width: 1100px) 260px, 90vw" />
             <div>
-              <h3><a href={`/services/#${s.id}`}>{s.name}</a></h3>
+              <h3>{s.name}</h3>
               <p>{s.summary}</p>
-              <p class="cost"><b>{formatPrice(oneHour(s).price)}</b>for {formatDuration(60)}</p>
-              <a class="btn line small" href={`/contact/?treatment=${oneHour(s).id}#booking`} data-treatment={oneHour(s).id}>Book<span class="vh"> {s.name}, 1 hour</span></a>
+              <p class="cost">From <b>{formatPrice(from(s))}</b></p>
+              <a class="btn gold small" href={`/services/${s.id}/`}>Learn more<span class="vh"> about {s.name}</span></a>
             </div>
           </article>
         ))}
       </div>
       <div class="extras">
-        {others.map((s) => <a href={`/services/#${s.id}`}><b>{s.name}</b><small>{s.summary}</small><em>{s.options.length > 1 ? 'from ' : ''}{formatPrice(from(s))}</em></a>)}
+        {others.map((s) => <a href={`/services/${s.id}/`}><b>{s.name}</b><small>{s.summary}</small><em>{s.options.length > 1 ? 'from ' : ''}{formatPrice(from(s))}</em></a>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="band cream" id="prices">
+    <div class="wrap">
+      <div class="head mid"><h2>Mobile massage price list</h2><p class="lead">All prices are in South African rand.</p></div>
+      <div class="cards pair prices">
+        {priceList.map((g) => (
+          <article class="sheet">
+            <h3>{g.name}</h3>
+            <ul>{g.options.map((o) => <li><span>{line(g.id, o)}</span><b>{formatPrice(o.price)}</b></li>)}</ul>
+            <a class="btn small" href={`/contact/?treatment=${g.options[0].id}`} data-treatment={g.options[0].id}>{g.id === 'combos' ? 'Book a combo' : g.id === 'add-ons' ? 'Book an add-on' : `Book ${g.name}`}</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="head mid"><h2>Why choose Wellness Touch</h2></div>
+      <div class="split">
+        <ul class="why" style="margin-top:0">
+          <li><Icon name="check" /><b>No travelling for you</b><span>Skip the traffic and the parking. We come to your address.</span></li>
+          <li><Icon name="check" /><b>Clear prices</b><span>Every treatment and session length is listed, so you can decide in your own time.</span></li>
+          <li><Icon name="check" /><b>Your kind of pressure</b><span>From gentle aromatherapy to firm deep tissue, and you can speak up at any point.</span></li>
+          <li><Icon name="check" /><b>A real conversation</b><span>You deal with us directly on WhatsApp or by phone, from first question to confirmed time.</span></li>
+        </ul>
+        <Image class="photo" src={deck} alt="Massage table with clean towels and a green face rest cover on an outdoor deck" widths={[480, 800, 1200]} sizes="(min-width: 860px) 46vw, 90vw" />
       </div>
     </div>
   </section>
 
   <section class="band dark">
     <div class="wrap">
-      <div class="head"><h2>Prices you can see before you ask</h2><p class="lead">All prices are in South African rand.</p></div>
-      <div class="cols2">
-        {featured.map(({ group, option }) => (
-          <ul class="menu-list"><li>
-            <span class="what">{group.id === 'combos' ? 'Foot and full body combo' : group.name}</span>
-            <span class="note">{group.id === 'combos' ? option.detail : [formatDuration(option.minutes), option.detail.toLowerCase()].filter(Boolean).join(', ')}</span>
-            <span class="price">{formatPrice(option.price)}</span>
-          </li></ul>
-        ))}
-      </div>
-      <p class="more"><a class="btn gold" href="/pricing/">See the full price list</a></p>
-    </div>
-  </section>
-
-  <section class="band">
-    <div class="wrap">
-      <div class="head"><h2>How a mobile booking works</h2></div>
+      <div class="head mid"><h2>How a mobile booking works</h2></div>
       <ol class="steps">
         <li><h3>Choose your massage</h3><p>Compare treatments and times. The listed price shows as soon as you choose.</p></li>
         <li><h3>Tell us when and where</h3><p>Add your preferred date and time, your suburb and your contact details.</p></li>
         <li><h3>Send it on WhatsApp</h3><p>The form writes the message for you. Check it and press send.</p></li>
         <li><h3>Wait for our reply</h3><p>We check availability and agree the details. Only then is your appointment confirmed.</p></li>
       </ol>
-      <p class="more"><a class="btn" href="/contact/#booking">Book a massage</a></p>
-    </div>
-  </section>
-
-  <section class="band cream">
-    <div class="wrap split">
-      <Image class="photo" src={throwImg} alt="Rolled towels and an emerald throw on a massage table by a window" widths={[480, 800, 1200]} sizes="(min-width: 860px) 46vw, 90vw" />
-      <div>
-        <h2>Why choose Wellness Touch</h2>
-        <ul class="why">
-          <li><Icon name="check" /><b>No travelling for you</b><span>Skip the traffic and the parking. We come to your address.</span></li>
-          <li><Icon name="check" /><b>Clear prices</b><span>Every treatment and session length is listed, so you can decide in your own time.</span></li>
-          <li><Icon name="check" /><b>Your kind of pressure</b><span>From gentle aromatherapy to firm deep tissue, and you can speak up at any point.</span></li>
-          <li><Icon name="check" /><b>A real conversation</b><span>You deal with us directly on WhatsApp or by phone, from first question to confirmed time.</span></li>
-        </ul>
-      </div>
+      <p class="more mid"><a class="btn gold big" href="/contact/">Book your massage now</a></p>
     </div>
   </section>
 
   <section class="band">
-    <div class="wrap split wide-r top-align">
-      <div class="stack">
-        <h2>Where we work</h2>
-        <p class="lead">Cape Town and its surrounding suburbs and towns.</p>
-        <p class="note">Elsewhere in South Africa? Send an enquiry. Those appointments depend on travel arrangements and availability.</p>
-        <p><a class="btn line" href="/service-areas/#enquire">Ask about your area</a></p>
-      </div>
-      <ul class="arealist">
-        {areas.map((a) => <li><a href={`/service-areas/#${a.id}`}><b>{a.name}</b><span>{a.short}</span></a></li>)}
-      </ul>
-    </div>
-  </section>
-
-  <section class="band cream">
     <div class="wrap">
-      <div class="head"><h2>What clients say</h2></div>
-      {testimonials.length ? (
-        <div class="reviews">{testimonials.map((t) => <blockquote><p>{t.quote}</p><footer>{t.name}{t.area ? `, ${t.area}` : ''}</footer></blockquote>)}</div>
-      ) : (
-        <div class="holder"><b>Placeholder: no reviews yet</b><p>Reviews from real Wellness Touch clients will appear here once we have their permission to share them. Have you had a massage with us? <a href={generalWhatsapp} target="_blank" rel="noopener">Tell us about it on WhatsApp</a>.</p></div>
-      )}
+      <div class="head mid"><h2>Areas we serve around Cape Town</h2><p class="lead">Elsewhere in South Africa? Send an enquiry. Those appointments depend on travel arrangements and availability.</p></div>
+      <ul class="arealist">
+        {areas.map((a) => <li><a href={`/service-areas/${a.id}/`}><b>{a.name}</b><span>{a.short}</span></a></li>)}
+      </ul>
+      <p class="more mid"><a class="btn line" href="/service-areas/">Ask about your area</a></p>
     </div>
   </section>
 
-  <section class="band">
-    <div class="wrap split wide-r top-align">
-      <div class="stack"><h2>Questions before you book</h2><p class="lead">Not answered here? Message us and ask.</p></div>
+  {testimonials.length > 0 && (
+    <section class="band cream">
+      <div class="wrap">
+        <div class="head mid"><h2>What clients say</h2></div>
+        <div class="reviews">{testimonials.map((t) => <blockquote><p>{t.quote}</p><footer>{t.name}{t.area ? `, ${t.area}` : ''}</footer></blockquote>)}</div>
+      </div>
+    </section>
+  )}
+
+  <section class={testimonials.length ? 'band' : 'band cream'}>
+    <div class="wrap narrow">
+      <div class="head mid"><h2>Frequently asked questions</h2></div>
       <Faq />
     </div>
   </section>

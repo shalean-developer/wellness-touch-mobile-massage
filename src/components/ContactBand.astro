@@ -17,7 +17,7 @@ const { id, title = 'Ready when you are' } = Astro.props;
         <a class="btn line" href={telHref}><Icon name="phone" />Call us</a>
       </div>
     </div>
-    <form class="form" action="/contact/#booking" method="get" data-quick>
+    <form class="form" action="/contact/" method="get" data-quick>
       <TreatmentSelect id={id} />
       <button class="btn" type="submit">Continue booking</button>
     </form>
