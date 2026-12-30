@@ -1,11 +1,16 @@
 <?php
 /**
  * Emails a booking enquiry from the contact page to the business.
- * It stores no enquiry, and holds no password: the server's own mail service sends the message.
+ * It stores no enquiry. It sends through Resend when the server has a key in KEY_FILE, one level
+ * above the public folder, and through the server's own mail service when it does not.
+ * The key belongs only in that file. Never put it here: this repository is public.
  */
 declare(strict_types=1);
 
 const MAIL_TO = 'info@mobilewellnesstouch.co.za';
+const MAIL_FROM = 'website@mobilewellnesstouch.co.za';
+const RESEND_URL = 'https://api.resend.com/emails';
+const KEY_FILE = __DIR__ . '/../resend-key.txt';
 const LIMIT = 5;          // enquiries
 const WINDOW = 600;       // per this many seconds, from one visitor
 
@@ -81,15 +86,50 @@ $body = implode("\r\n", array_filter([
     'This is an enquiry. The client has been told that it is not confirmed until you reply.',
 ], fn($l) => $l !== null));
 
-$subject = '=?UTF-8?B?' . base64_encode("Booking enquiry: $name, $date $time") . '?=';
-$headers = [
-    'From' => 'Mobile Wellness Touch website <' . MAIL_TO . '>',
-    'Reply-To' => $email,
-    'MIME-Version' => '1.0',
-    'Content-Type' => 'text/plain; charset=UTF-8',
-    'Content-Transfer-Encoding' => 'base64',
-];
-if (!@mail(MAIL_TO, $subject, chunk_split(base64_encode($body)), $headers, '-f' . MAIL_TO)) reply(502, false, 'mail');
+$subject = "Booking enquiry: $name, $date $time";
+
+function sendWithResend(string $key, string $subject, string $body, string $replyTo): bool {
+    $curl = curl_init(RESEND_URL);
+    curl_setopt_array($curl, [
+        CURLOPT_POST => true,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_CONNECTTIMEOUT => 5,
+        CURLOPT_TIMEOUT => 15,
+        CURLOPT_HTTPHEADER => ["Authorization: Bearer $key", 'Content-Type: application/json', 'User-Agent: mobilewellnesstouch-website/1.0'],
+        CURLOPT_POSTFIELDS => json_encode([
+            'from' => 'Mobile Wellness Touch website <' . MAIL_FROM . '>',
+            'to' => [MAIL_TO],
+            'reply_to' => $replyTo,
+            'subject' => $subject,
+            'text' => $body,
+        ]),
+    ]);
+    $answer = curl_exec($curl);
+    $status = (int) curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
+    if ($status >= 200 && $status < 300) return true;
+    // The reason goes to the server's private error log, without the key or the client's details.
+    $reason = json_decode((string) $answer, true);
+    error_log('send-enquiry: Resend refused, status ' . $status . ' ' . (is_array($reason) ? (string) ($reason['name'] ?? '') : curl_error($curl)));
+    return false;
+}
+
+function sendWithServer(string $subject, string $body, string $replyTo): bool {
+    if (!function_exists('mail')) return false;
+    return @mail(MAIL_TO, '=?UTF-8?B?' . base64_encode($subject) . '?=', chunk_split(base64_encode($body)), [
+        'From' => 'Mobile Wellness Touch website <' . MAIL_TO . '>',
+        'Reply-To' => $replyTo,
+        'MIME-Version' => '1.0',
+        'Content-Type' => 'text/plain; charset=UTF-8',
+        'Content-Transfer-Encoding' => 'base64',
+    ], '-f' . MAIL_TO);
+}
+
+$key = trim((string) @file_get_contents(KEY_FILE));
+if ($key !== '' && function_exists('curl_init')) {
+    if (!sendWithResend($key, $subject, $body, $email)) reply(502, false, 'resend');
+} elseif (!sendWithServer($subject, $body, $email)) {
+    reply(502, false, $key === '' ? 'no-key' : 'no-curl');
+}
 
 $recent[] = $now;
 @file_put_contents($file, json_encode($recent), LOCK_EX);
