@@ -1,0 +1,26 @@
+---
+import TopicPage from '../components/TopicPage.astro';
+import visit from '../assets/images/home-visit.jpg';
+const faqs = [
+  { q: 'How much space does a massage table need?', a: 'Enough for the table and for the therapist to walk around all four sides. A cleared lounge or bedroom is usually fine. Send a photo of the room on WhatsApp if you are unsure.' },
+  { q: 'What should I wear for a massage at home?', a: 'Wear something comfortable that is easy to take off. You undress only as far as you are happy to, and you stay covered apart from the area being massaged.' },
+  { q: 'Can I eat before a massage?', a: 'A light snack is fine. Most people are more comfortable if they leave an hour or two after a big meal.' },
+];
+---
+<TopicPage title="How to Prepare for a Mobile Massage at Home or Your Hotel" description="How to get ready for a mobile massage at home or in your hotel: the space you need, what to wear, what to tell your therapist and what to do afterwards." path="/how-to-prepare-for-a-mobile-massage/" name="How to prepare" h1="How to prepare for a mobile massage" intro="A few minutes of getting ready makes the whole session more restful." image={visit} alt="Therapist giving a back massage on a portable table in a client's living room" faqs={faqs} cta="Ready to book?">
+  <section class="band">
+    <div class="wrap narrow stack">
+      <h2>The day before</h2>
+      <p>Check the date, time and address in our WhatsApp messages. Share gate codes, parking and the floor you are on. If you are staying in a hotel, ask reception how visitors sign in. There is more in our page on <a class="textlink" href="/hotel-massage-cape-town/">hotel massage in Cape Town</a>.</p>
+      <h2>An hour before</h2>
+      <p>Choose a quiet room with a door that closes, and clear a space in the middle. Make it a little warmer than usual, because you will be lying still. Put your phone on silent, settle the pets in another room and have a warm shower if you like.</p>
+      <h2>When we arrive</h2>
+      <p>Tell us where you feel tight, how much pressure you like and any place you would rather not have massaged. Mention injuries, recent surgery, pregnancy, allergies and medical conditions, even if you wrote them on the form.</p>
+      <h2>During the massage</h2>
+      <p>There is nothing you need to do. Say so if you want the pressure changed, feel cold or need to stop. You can talk or stay quiet, and falling asleep is fine.</p>
+      <h2>Afterwards</h2>
+      <p>Get up slowly and have some water. Keep the rest of the evening easy if you can. After a <a class="textlink" href="/services/deep-tissue-massage/">deep tissue massage</a>, some people feel slightly tender the next day. If anything feels painful or unusual, contact a doctor.</p>
+      <p>Not sure what to book yet? Compare <a class="textlink" href="/swedish-or-deep-tissue-massage/">Swedish and deep tissue massage</a> or see the <a class="textlink" href="/pricing/">full price list</a>.</p>
+    </div>
+  </section>
+</TopicPage>

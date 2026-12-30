@@ -1,0 +1,23 @@
+---
+import type { ImageMetadata } from 'astro';
+import Layout from '../layouts/Layout.astro';
+import PageHead from './PageHead.astro';
+import ContactBand from './ContactBand.astro';
+import Faq from './Faq.astro';
+import { breadcrumbSchema, faqSchema } from '../lib/schema';
+interface Props {
+  title: string; description: string; path: string; name: string; h1: string; intro: string;
+  image: ImageMetadata; alt: string; faqs: { q: string; a: string }[]; cta: string; low?: boolean;
+}
+const { title, description, path, name, h1, intro, image, alt, faqs, cta, low = false } = Astro.props;
+---
+<Layout title={title} description={description} schema={[breadcrumbSchema([{ name, path }]), faqSchema(faqs)]}>
+  <PageHead title={h1} intro={intro} image={image} alt={alt} low={low}>
+    <div class="btns"><a class="btn gold" href="/contact/">Book a massage</a><a class="btn line" href="/pricing/">See prices</a></div>
+  </PageHead>
+  <slot />
+  <section class="band">
+    <div class="wrap narrow"><div class="head mid"><h2>Common questions</h2></div><Faq items={faqs} /></div>
+  </section>
+  <ContactBand id={`book-${path.replaceAll('/', '')}`} title={cta} />
+</Layout>

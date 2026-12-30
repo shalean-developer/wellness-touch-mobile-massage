@@ -46,6 +46,8 @@ const path = `/services/${s.id}/`;
     <div class="wrap narrow">
       <div class="head mid"><h2>Common questions</h2></div>
       <Faq items={d.faqs} />
+      {['swedish-massage', 'deep-tissue-massage'].includes(s.id) && <p class="more"><a class="textlink" href="/swedish-or-deep-tissue-massage/">Swedish or deep tissue: which should you choose?</a></p>}
+      <p class="more"><a class="textlink" href="/how-to-prepare-for-a-mobile-massage/">How to prepare for a mobile massage</a></p>
       <p class="note more">Pregnant, injured, recovering from surgery or managing a medical condition? Tell us when you enquire, and check with your doctor if you are unsure whether massage is suitable for you.</p>
     </div>
   </section>

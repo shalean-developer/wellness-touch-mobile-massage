@@ -6,7 +6,7 @@ import { areas } from '../../data/areas';
 import { generalWhatsapp } from '../../lib/booking';
 ---
 <Layout title="Mobile Massage Areas: Cape Town, Stellenbosch, Somerset West" description="Mobile massage in Cape Town, the Southern Suburbs, Northern Suburbs, Stellenbosch and Somerset West. Ask if we cover your suburb.">
-  <PageHead title="Where we bring massage" intro="Cape Town, its suburbs and the nearby Winelands and Helderberg. Ask us about anywhere else." image={deck} alt="Massage table with clean towels set up on an outdoor deck">
+  <PageHead title="Mobile massage areas around Cape Town" intro="Cape Town, its suburbs and the nearby Winelands and Helderberg. Ask us about anywhere else." image={deck} alt="Massage table with clean towels set up on an outdoor deck">
     <div class="btns"><a class="btn gold" href="/contact/">Book a massage</a></div>
   </PageHead>
   <section class="band">
@@ -26,7 +26,7 @@ import { generalWhatsapp } from '../../lib/booking';
               <h2><a class="plain" href={`/service-areas/${a.id}/`}>{a.name}</a></h2>
               <p style="margin-top:14px">{a.body}</p>
               <ul class="tags" aria-label={`Places in ${a.name}, as examples`}>{a.places.map((p) => <li>{p}</li>)}</ul>
-              <p style="margin-top:10px"><a class="textlink" href={`/service-areas/${a.id}/`}>Massage in {a.name}</a></p>
+              <p style="margin-top:10px"><a class="textlink" href={`/service-areas/${a.id}/`}>Massage in {a.within}</a></p>
             </div>
           </article>
         ))}

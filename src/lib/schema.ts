@@ -16,7 +16,10 @@ export const businessSchema = () => ({
   image: `${site.url}/og-image.jpg`,
   logo: `${site.url}/logo.png`,
   currenciesAccepted: 'ZAR',
-  areaServed: areas.map((a) => ({ '@type': 'Place', name: `${a.name}, Western Cape, South Africa` })),
+  areaServed: [
+    { '@type': 'City', name: 'Cape Town' },
+    ...areas.map((a) => ({ '@type': 'Place', name: `${a.name}, Western Cape, South Africa` })),
+  ],
   makesOffer: priceList.flatMap((g) =>
     g.options.map((o) => ({
       '@type': 'Offer',
@@ -33,7 +36,7 @@ export const websiteSchema = () => ({
   '@type': 'WebSite',
   '@id': `${site.url}/#website`,
   name: site.name,
-  alternateName: site.shortName,
+  alternateName: 'Mobile Wellness',
   url: `${site.url}/`,
   inLanguage: 'en-ZA',
   publisher: { '@id': `${site.url}/#business` },

@@ -12,7 +12,7 @@ const main = services.filter((s) => s.image);
 const addOns = services.filter((s) => !s.image);
 ---
 <Layout title="Massage Services in Cape Town | Deep Tissue, Swedish, More" description="Compare deep tissue, Swedish, aromatherapy and reflexology massage in Cape Town, plus combos, foot soaks and add-ons. All offered at your home, hotel or work.">
-  <PageHead title="Our massage services" intro="Nine treatments, all offered at your home, hotel or workplace. Read what each one feels like, then choose your time." image={extrasImage.image} alt={extrasImage.alt} />
+  <PageHead title="Massage services in Cape Town" intro="Nine treatments, all offered at your home, hotel or workplace. Read what each one feels like, then choose your time." image={extrasImage.image} alt={extrasImage.alt} />
   <section class="band">
     <div class="wrap">
       <nav class="jump" aria-label="All treatments">{services.map((s) => <a href={`/services/${s.id}/`}>{s.name}</a>)}</nav>

@@ -6,6 +6,10 @@ export const faqs = [
     a: `Choose a treatment, fill in the booking form and send the WhatsApp message it prepares for you. You can also call or message us on ${site.phoneDisplay}.`,
   },
   {
+    q: 'How much does a mobile massage cost in Cape Town?',
+    a: 'With us, a 45 minute back, neck and shoulder massage is R500 and a one hour full-body Swedish or deep tissue massage is R600. A 90 minute full-body massage is R750 to R800. The full price list is on our pricing page.',
+  },
+  {
     q: 'Is my appointment confirmed once I send the form?',
     a: 'Not yet. The form sends an enquiry. Your appointment is confirmed only when we reply and agree the date, time and address with you.',
   },
@@ -19,7 +23,7 @@ export const faqs = [
   },
   {
     q: 'Do you travel outside Cape Town?',
-    a: 'We cover Cape Town, the Southern and Northern Suburbs, Stellenbosch and Somerset West. We welcome enquiries from the rest of South Africa, but those bookings depend on travel arrangements and availability.',
+    a: 'We cover the City Bowl and Atlantic Seaboard, the Southern and Northern Suburbs, Stellenbosch and Somerset West. We welcome enquiries from the rest of South Africa, but those bookings depend on travel arrangements and availability.',
   },
   {
     q: 'What should I tell you before my massage?',

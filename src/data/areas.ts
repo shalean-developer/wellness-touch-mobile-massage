@@ -2,6 +2,10 @@ export interface Area {
   id: string;
   name: string;
   short: string;
+  /** Name as it reads in a sentence, such as 'the Southern Suburbs'. */
+  within: string;
+  /** Title shown in search results. */
+  title: string;
   body: string;
   /** Places inside the area, as examples only. */
   places: string[];
@@ -13,18 +17,22 @@ export interface Area {
 
 export const areas: Area[] = [
   {
-    id: 'cape-town',
-    name: 'Cape Town',
-    short: 'City Bowl, Atlantic Seaboard and surrounds',
-    body: 'Staying in a city hotel, renting an apartment near the sea or working in the CBD, you can book a mobile massage in Cape Town and skip the drive home afterwards. If you are at a hotel or in a secure building, tell us how visitors sign in.',
-    places: ['City Centre', 'Gardens', 'Sea Point', 'Green Point', 'Camps Bay', 'Woodstock'],
-    description: 'Mobile massage in Cape Town at your home, hotel or office, from the City Bowl to the Atlantic Seaboard. See prices and send your enquiry on WhatsApp.',
+    id: 'atlantic-seaboard',
+    name: 'City Bowl and Atlantic Seaboard',
+    within: 'the City Bowl and Atlantic Seaboard',
+    title: 'Massage in Sea Point, Camps Bay and City Bowl | At Your Door',
+    short: 'City Centre, Sea Point, Green Point, Camps Bay and nearby',
+    body: 'Staying in a city hotel, renting an apartment near the sea or working in the CBD, you can have a massage in your own room and skip the drive home afterwards. If you are at a hotel or in a secure building, tell us how visitors sign in.',
+    places: ['Sea Point', 'Green Point', 'Camps Bay', 'City Centre', 'Gardens', 'Woodstock'],
+    description: 'Massage at your home, apartment or hotel in Sea Point, Green Point, Camps Bay, Gardens and the City Centre. See prices and send your enquiry on WhatsApp.',
     more: ['After a flight, a long day of meetings or a morning on the mountain, you do not have to go out again. Pick a treatment, tell us where you are staying and suggest a time.', 'Working in the city? Ask about a session at your office, in a meeting room with a door that closes.'],
     tips: ['Hotel guests: ask reception whether outside therapists may visit your room.', 'Share the building name, floor and buzzer number.', 'Tell us where a visitor can park.'],
   },
   {
     id: 'southern-suburbs',
     name: 'Southern Suburbs',
+    within: 'the Southern Suburbs',
+    title: 'Mobile Massage Southern Suburbs, Cape Town | Claremont, Newlands',
     short: 'From Observatory to Constantia and beyond',
     body: 'Mobile massage in the Southern Suburbs suits busy homes, where getting out for an hour takes planning. Book for one person, or ask about appointments for two people at the same address.',
     places: ['Claremont', 'Newlands', 'Rondebosch', 'Constantia', 'Wynberg', 'Observatory'],
@@ -35,6 +43,8 @@ export const areas: Area[] = [
   {
     id: 'northern-suburbs',
     name: 'Northern Suburbs',
+    within: 'the Northern Suburbs',
+    title: 'Mobile Massage Northern Suburbs, Cape Town | Durbanville',
     short: 'Durbanville, Bellville and the N1 corridor',
     body: 'We take enquiries for homes and offices across the Northern Suburbs. For a workplace visit, let us know how many people would like a massage and what sort of room you have available.',
     places: ['Durbanville', 'Bellville', 'Parow', 'Brackenfell', 'Plattekloof', 'Kuils River'],
@@ -45,6 +55,8 @@ export const areas: Area[] = [
   {
     id: 'stellenbosch',
     name: 'Stellenbosch',
+    within: 'Stellenbosch',
+    title: 'Mobile Massage in Stellenbosch | Mobile Wellness Touch',
     short: 'Town, estates and guest houses',
     body: 'A massage in Stellenbosch can come to your guest house after a day on the wine route, or to your home in town. Send the name of the estate or guest house with your enquiry so the trip can be planned.',
     places: ['Stellenbosch Central', 'Die Boord', 'Paradyskloof', 'Technopark'],
@@ -55,6 +67,8 @@ export const areas: Area[] = [
   {
     id: 'somerset-west',
     name: 'Somerset West',
+    within: 'Somerset West',
+    title: 'Mobile Massage in Somerset West | Mobile Wellness Touch',
     short: 'Somerset West and the Helderberg',
     body: 'Book a massage in Somerset West at home, at your holiday accommodation or at work. The more notice you give, the easier it is to find a time that suits you.',
     places: ['Somerset West Central', 'Helderberg Estate', 'Heldervue', 'Spanish Farm'],

@@ -13,7 +13,7 @@ import { generalWhatsapp } from '../lib/booking';
         <p class="tag">{site.tagline}</p>
         <p><a href={telHref}>Call {site.phoneDisplay}</a><br /><a href={generalWhatsapp} target="_blank" rel="noopener">WhatsApp {site.phoneDisplay}</a></p>
       </div>
-      <nav aria-label="Pages"><h2>Pages</h2><ul>{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul></nav>
+      <nav aria-label="Pages"><h2>Pages</h2><ul>{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}<li><a href="/hotel-massage-cape-town/">Hotel massage</a></li><li><a href="/office-massage-cape-town/">Office massage</a></li><li><a href="/swedish-or-deep-tissue-massage/">Swedish or deep tissue?</a></li><li><a href="/how-to-prepare-for-a-mobile-massage/">How to prepare</a></li></ul></nav>
       <nav aria-label="Massages"><h2>Massages</h2><ul>{services.map((s) => <li><a href={`/services/${s.id}/`}>{s.name}</a></li>)}</ul></nav>
       <nav aria-label="Areas"><h2>Areas</h2><ul>{areas.map((a) => <li><a href={`/service-areas/${a.id}/`}>{a.name}</a></li>)}<li><a href="/service-areas/">Nationwide enquiries</a></li></ul></nav>
     </div>

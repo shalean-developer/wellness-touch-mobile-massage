@@ -46,14 +46,14 @@ const from = (s: (typeof services)[number]) => Math.min(...s.options.map((id) =>
 
   <section class="band">
     <div class="wrap">
-      <div class="head mid"><h2>The massage comes to you</h2><p class="lead">At your home, your hotel or your workplace.</p></div>
+      <div class="head mid"><h2>Massage at your home, hotel or office</h2><p class="lead">The massage comes to you, anywhere in and around Cape Town.</p></div>
       <div class="split">
         <div>
           <p class="lead">{site.name} brings massage appointments to people in and around Cape Town. You stay where you are comfortable, and when it ends there is no drive home.</p>
           <ul class="places">
-            <li><Icon name="home" /><div><b>At home</b><span>Your own space, and your own sofa straight afterwards.</span></div></li>
-            <li><Icon name="hotel" /><div><b>At your hotel</b><span>For visitors, business trips and weekends away.</span></div></li>
-            <li><Icon name="work" /><div><b>At work</b><span>A proper break in the day for you or your team.</span></div></li>
+            <li><Icon name="home" /><div><b>At home</b><span>Your own space, and your own sofa straight afterwards. <a class="textlink" href="/how-to-prepare-for-a-mobile-massage/">How to prepare</a></span></div></li>
+            <li><Icon name="hotel" /><div><b>At your hotel</b><span>For visitors, business trips and weekends away. <a class="textlink" href="/hotel-massage-cape-town/">Hotel massage</a></span></div></li>
+            <li><Icon name="work" /><div><b>At work</b><span>A proper break in the day for you or your team. <a class="textlink" href="/office-massage-cape-town/">Office massage</a></span></div></li>
           </ul>
         </div>
         <Image class="photo" src={homeVisit} alt="Therapist giving a back massage on a portable table in a client's living room" widths={[480, 800, 1200]} sizes="(min-width: 860px) 46vw, 90vw" />
@@ -86,7 +86,7 @@ const from = (s: (typeof services)[number]) => Math.min(...s.options.map((id) =>
 
   <section class="band cream" id="prices">
     <div class="wrap">
-      <div class="head mid"><h2>Mobile massage price list</h2><p class="lead">All prices are in South African rand.</p></div>
+      <div class="head mid"><h2>Mobile massage prices in Cape Town</h2><p class="lead">All prices are in South African rand.</p></div>
       <div class="cards pair prices">
         {priceList.map((g) => (
           <article class="sheet">

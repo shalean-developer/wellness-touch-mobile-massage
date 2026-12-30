@@ -1,6 +1,11 @@
 # Rules for Apache and LiteSpeed hosting, such as Plesk. Keep in step with _headers.
 ErrorDocument 404 /404.html
 
+# The Cape Town area page was renamed, because the homepage is the page for Cape Town.
+<IfModule mod_alias.c>
+  RedirectMatch 301 ^/service-areas/cape-town/?$ /service-areas/atlantic-seaboard/
+</IfModule>
+
 <IfModule mod_headers.c>
   Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
   Header always set Strict-Transport-Security "max-age=31536000" env=HTTPS

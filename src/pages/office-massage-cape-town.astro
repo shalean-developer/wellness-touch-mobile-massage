@@ -1,0 +1,30 @@
+---
+import TopicPage from '../components/TopicPage.astro';
+import Icon from '../components/Icon.astro';
+import table from '../assets/images/setup-hotel.jpg';
+const faqs = [
+  { q: 'How many people can have a massage in one visit?', a: 'It depends on the length of each session and the hours you have. Send us the number of people and your time window, and we will tell you what is possible.' },
+  { q: 'What kind of room do we need?', a: 'A private room with a door that closes and space to walk around a massage table. A meeting room is often suitable once the table and chairs are moved aside.' },
+  { q: 'Is there a price for teams?', a: 'Our listed prices are per person. For a team or an event, send us the details and we will agree the price with you before anything is confirmed.' },
+];
+---
+<TopicPage title="Office Massage Cape Town | At Work | Mobile Wellness Touch" description="Office massage in Cape Town for one person or a team. Back, neck and shoulder sessions at your workplace. Tell us your numbers and enquire on WhatsApp." path="/office-massage-cape-town/" name="Office massage" h1="Office massage in Cape Town" intro="A proper break in the working day, for you or your whole team." image={table} alt="Massage table covered with towels and white linen in a bright room" faqs={faqs} cta="Ask about a workplace massage">
+  <section class="band">
+    <div class="wrap split top-align">
+      <div class="stack">
+        <h2>Massage at your workplace</h2>
+        <p>Hours at a desk tend to settle in the neck, shoulders and upper back. A massage at work deals with exactly those areas, and nobody has to leave the building.</p>
+        <p>Book for yourself between meetings, or ask about a visit for a team day, a year-end thank you or a conference. The 45 minute back, neck and shoulder massage is the easiest to fit in. You can have it as a flowing <a class="textlink" href="/services/swedish-massage/">Swedish massage</a> or a firmer <a class="textlink" href="/services/deep-tissue-massage/">deep tissue massage</a>.</p>
+        <p>We take workplace enquiries in Cape Town, the Southern and <a class="textlink" href="/service-areas/northern-suburbs/">Northern Suburbs</a>, Stellenbosch and Somerset West.</p>
+      </div>
+      <div><h2>What to send us</h2>
+        <ul class="why">
+          <li><Icon name="check" /><b>How many people</b><span>A rough number is fine to start with.</span></li>
+          <li><Icon name="check" /><b>Date and hours</b><span>Include when the room is free and when people take breaks.</span></li>
+          <li><Icon name="check" /><b>Where you are</b><span>The address, parking, and how visitors sign in.</span></li>
+          <li><Icon name="check" /><b>The room</b><span>Its size, and whether the door closes.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</TopicPage>

@@ -1,0 +1,37 @@
+---
+import TopicPage from '../components/TopicPage.astro';
+import swedish from '../assets/images/swedish.jpg';
+const faqs = [
+  { q: 'Which is better for a first massage?', a: 'Swedish massage is usually the easier start, because the pressure is lighter and the rhythm is steady. You can ask for firmer pressure during the session.' },
+  { q: 'Which is better for a stiff neck and shoulders?', a: 'Many people choose deep tissue for tight areas, because it is slower and firmer. If pain is sudden, severe or does not go away, see a doctor before booking.' },
+  { q: 'Can I have some of each?', a: 'Tell us what you would like when you enquire. You can ask for lighter or firmer pressure on different areas during any massage.' },
+];
+const rows = [
+  ['Pressure', 'Light to medium', 'Firm, adjusted as you go'],
+  ['Pace', 'Long, flowing strokes', 'Slow strokes that pause on tight areas'],
+  ['Mostly for', 'Relaxing and switching off', 'Working on muscles that feel tight'],
+  ['How it may feel after', 'Calm, perhaps sleepy', 'Looser, sometimes a little tender the next day'],
+  ['45 minutes, back, neck and shoulder', 'R500', 'R500'],
+  ['1 hour, full body', 'R600', 'R600'],
+  ['90 minutes, full body', 'R800', 'R750'],
+];
+---
+<TopicPage title="Swedish or Deep Tissue Massage: Which Should You Choose?" description="Swedish or deep tissue massage? Compare the pressure, pace, feel and price of each, and see which one suits you before you book in Cape Town." path="/swedish-or-deep-tissue-massage/" name="Swedish or deep tissue massage" h1="Swedish or deep tissue massage?" intro="The two most popular massages compared, so you can choose with confidence." image={swedish} alt="Therapist in black using both hands in long strokes down the back" faqs={faqs} low cta="Book the one that suits you">
+  <section class="band">
+    <div class="wrap narrow stack">
+      <h2>The short answer</h2>
+      <p class="lead">Choose Swedish if you mainly want to relax. Choose deep tissue if some muscles feel tight and you like firm pressure.</p>
+      <div class="compare"><table>
+        <caption class="vh">Swedish and deep tissue massage compared</caption>
+        <thead><tr><td></td><th scope="col">Swedish</th><th scope="col">Deep tissue</th></tr></thead>
+        <tbody>{rows.map(([a, b, c]) => <tr><th scope="row">{a}</th><td>{b}</td><td>{c}</td></tr>)}</tbody>
+      </table></div>
+      <h2>When Swedish massage makes sense</h2>
+      <p>It is your first massage, you have had a long week, or you simply want an hour with nothing to do. The strokes are long and predictable, so it is easy to drift off. Read more about our <a class="textlink" href="/services/swedish-massage/">Swedish massage in Cape Town</a>.</p>
+      <h2>When deep tissue massage makes sense</h2>
+      <p>You sit at a desk, train often, or always feel that a light massage stops too soon. The work is slower and stays longer on the areas that feel tight. It can be intense, but it should never feel sharp. Read more about our <a class="textlink" href="/services/deep-tissue-massage/">deep tissue massage in Cape Town</a>.</p>
+      <h2>Still not sure?</h2>
+      <p>Start with one hour of Swedish massage and ask for more pressure where you want it. If that is the part you enjoy most, book deep tissue next time. If you are pregnant, injured or have a medical condition, tell us first and check with your doctor.</p>
+    </div>
+  </section>
+</TopicPage>

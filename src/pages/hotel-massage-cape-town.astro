@@ -1,0 +1,41 @@
+---
+import TopicPage from '../components/TopicPage.astro';
+import Icon from '../components/Icon.astro';
+import room from '../assets/images/setup-bedroom-wide.jpg';
+import { site } from '../data/site';
+const faqs = [
+  { q: 'Can I book a massage in my hotel room or Airbnb?', a: 'Yes. We take bookings at hotels, guest houses and holiday rentals. Please check first that your hotel or host allows an outside therapist to visit.' },
+  { q: 'How much does an in-room massage cost?', a: 'The listed prices are the same as for a home visit. A 45 minute deep tissue or Swedish back, neck and shoulder massage is R500, and one hour is R600.' },
+  { q: 'How far ahead should I book?', a: 'As early as you can, especially if you are only here for a few days. Send your dates and two possible times, and we will tell you what is available.' },
+];
+---
+<TopicPage title="Hotel Massage Cape Town | In-Room | Mobile Wellness Touch" description="In-room hotel massage in Cape Town, also at guest houses and Airbnbs. Swedish, deep tissue, aromatherapy and reflexology from R450. Enquire on WhatsApp." path="/hotel-massage-cape-town/" name="Hotel massage" h1="Hotel and in-room massage in Cape Town" intro="A massage in your hotel room, guest house or holiday rental, without leaving the building." image={room} alt="Massage table set up with towels and oil in a guest room" faqs={faqs} cta="Book a massage where you are staying">
+  <section class="band">
+    <div class="wrap split top-align">
+      <div class="stack">
+        <h2>Massage for visitors to Cape Town</h2>
+        <p>Long flights, hiking boots and hotel desks all leave their mark. With {site.name} the massage comes to your room, so you do not lose an afternoon of your trip looking for a spa and driving there.</p>
+        <p>We take enquiries from the <a class="textlink" href="/service-areas/atlantic-seaboard/">City Bowl and Atlantic Seaboard</a>, where many visitors stay, and from the <a class="textlink" href="/service-areas/southern-suburbs/">Southern Suburbs</a>, <a class="textlink" href="/service-areas/northern-suburbs/">Northern Suburbs</a>, <a class="textlink" href="/service-areas/stellenbosch/">Stellenbosch</a> and <a class="textlink" href="/service-areas/somerset-west/">Somerset West</a>.</p>
+      </div>
+      <div><h2>Before we visit your hotel</h2>
+        <ul class="why">
+          <li><Icon name="check" /><b>Ask reception</b><span>Check that outside therapists may visit, and how they sign in.</span></li>
+          <li><Icon name="check" /><b>Look at the space</b><span>A massage table needs room to walk around it. Moving a chair or luggage often does it.</span></li>
+          <li><Icon name="check" /><b>Send the details</b><span>Hotel name, the name your booking is under, room number and the best time.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="band cream">
+    <div class="wrap">
+      <div class="head mid"><h2>Which massage suits your trip?</h2></div>
+      <div class="extras" style="margin-top:0">
+        <a href="/services/swedish-massage/"><b>After a flight</b><small>Swedish massage: slow, flowing and easy to relax into.</small><em>from R500</em></a>
+        <a href="/services/deep-tissue-massage/"><b>After a hike</b><small>Deep tissue massage: firm work on tight muscles.</small><em>from R500</em></a>
+        <a href="/services/reflexology/"><b>After a day on your feet</b><small>Reflexology: focused pressure on the feet.</small><em>from R450</em></a>
+        <a href="/services/massage-combinations/"><b>A bit of everything</b><small>Combos: feet plus back, or feet plus full body.</small><em>from R600</em></a>
+        <a href="/services/aromatherapy/"><b>Before an early night</b><small>Aromatherapy: gentle, with scented oils.</small><em>from R550</em></a>
+      </div>
+    </div>
+  </section>
+</TopicPage>
