@@ -1,6 +1,6 @@
-# Wellness Touch Mobile Massages
+# Mobile Wellness Touch
 
-The website of Wellness Touch Mobile Massages, a mobile massage service in Cape Town, South Africa.
+The website of Mobile Wellness Touch, a mobile massage service in Cape Town, South Africa.
 
 It is a static site built with [Astro](https://astro.build) and TypeScript. There is no server, database, payment gateway, tracking or API key. The booking form writes a WhatsApp message on the visitor's own device, and the visitor sends it.
 

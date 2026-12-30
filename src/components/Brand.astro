@@ -1,8 +1,9 @@
 ---
-import Mark from './Mark.astro';
-import { site } from '../data/site';
+import { Image } from 'astro:assets';
+import logo from '../assets/images/logo.png';
+interface Props { eager?: boolean }
+const { eager = false } = Astro.props;
 ---
 <a class="brand" href="/">
-  <Mark />
-  <span><b>{site.shortName}</b>{" "}<span>Mobile Massages<span class="vh">, home</span></span></span>
+  <Image src={logo} alt="Mobile Wellness Touch, Massage Spa, Cape Town" widths={[400, 800]} sizes="310px" loading={eager ? 'eager' : 'lazy'} /><span class="vh">, home</span>
 </a>

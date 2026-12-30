@@ -22,7 +22,7 @@ const photo = photos[i % photos.length]!;
 const from = (ids: string[]) => Math.min(...ids.map((id) => findOption(id)!.option.price));
 const others = areas.filter((x) => x.id !== a.id);
 ---
-<Layout title={`Mobile Massage ${a.name} | Wellness Touch`} description={a.description} schema={[breadcrumbSchema([{ name: 'Service areas', path: '/service-areas/' }, { name: a.name, path: `/service-areas/${a.id}/` }])]}>
+<Layout title={`Mobile Massage in ${a.name} | Mobile Wellness Touch`} description={a.description} schema={[breadcrumbSchema([{ name: 'Service areas', path: '/service-areas/' }, { name: a.name, path: `/service-areas/${a.id}/` }])]}>
   <PageHead title={`Mobile massage in ${a.name}`} intro={a.short} image={photo.src} alt={photo.alt}>
     <div class="btns"><a class="btn gold" href="/contact/">Book a massage</a><a class="btn line" href="/pricing/">See prices</a></div>
   </PageHead>

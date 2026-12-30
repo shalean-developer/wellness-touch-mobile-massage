@@ -42,7 +42,7 @@ const json = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
     <meta property="og:image:alt" content={`${site.name}: ${site.tagline}`} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#033629" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href={marcellus} as="font" type="font/woff2" crossorigin />
     {data.map((d) => <script is:inline type="application/ld+json" set:html={json(d)} />)}

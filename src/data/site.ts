@@ -1,7 +1,7 @@
 /** Business details. Change them here and every page, link and data block follows. */
 export const site = {
-  name: 'Wellness Touch Mobile Massages',
-  shortName: 'Wellness Touch',
+  name: 'Mobile Wellness Touch',
+  shortName: 'Mobile Wellness Touch',
   tagline: 'Relax • Rebalance • Rejuvenate',
   url: 'https://www.mobilewellnesstouch.co.za',
   phoneDisplay: '075 448 1780',

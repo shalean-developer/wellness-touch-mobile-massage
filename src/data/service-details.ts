@@ -16,7 +16,7 @@ export interface ServiceDetail {
 
 export const details: Record<string, ServiceDetail> = {
   'deep-tissue-massage': {
-    title: 'Deep Tissue Massage Cape Town | Wellness Touch',
+    title: 'Deep Tissue Massage Cape Town | Mobile Wellness Touch',
     description: 'Mobile deep tissue massage in Cape Town, at your home, hotel or work. Slow, firm pressure from R500 for 45 minutes. See prices and enquire on WhatsApp.',
     session: [
       'The first few minutes are lighter, so the muscles can warm up before the pressure builds. After that the strokes become slower and more deliberate, following the length of the muscle and pausing where it feels tight.',
@@ -29,7 +29,7 @@ export const details: Record<string, ServiceDetail> = {
     ],
   },
   'swedish-massage': {
-    title: 'Swedish Massage Cape Town | Wellness Touch',
+    title: 'Swedish Massage Cape Town | Mobile Wellness Touch',
     description: 'Relaxing mobile Swedish massage in Cape Town, at your home, hotel or work. Long, flowing strokes from R500 for 45 minutes. Enquire on WhatsApp.',
     session: [
       'Expect long strokes that glide along the back, arms and legs, mixed with gentle kneading. The pace stays steady from start to finish, so there is little to do except settle in.',
@@ -42,7 +42,7 @@ export const details: Record<string, ServiceDetail> = {
     ],
   },
   aromatherapy: {
-    title: 'Aromatherapy Massage Cape Town | Wellness Touch',
+    title: 'Aromatherapy Massage Cape Town | Mobile Wellness Touch',
     description: 'Mobile aromatherapy massage in Cape Town with scented essential oils, at your home, hotel or work. From R550 for 45 minutes. Enquire on WhatsApp.',
     session: [
       'Essential oils are strong on their own, so they are blended into a carrier oil before they touch the skin. The massage itself is soft and flowing, and the scent builds gently as the oil warms.',
@@ -55,7 +55,7 @@ export const details: Record<string, ServiceDetail> = {
     ],
   },
   reflexology: {
-    title: 'Reflexology Cape Town | Foot Massage | Wellness Touch',
+    title: 'Reflexology Cape Town | Foot Massage | Mobile Wellness Touch',
     description: 'Mobile reflexology in Cape Town, at your home, hotel or work. Focused foot massage from R450 for 45 minutes. See prices and enquire on WhatsApp.',
     session: [
       'You stay comfortable while the work moves across the soles, arches, heels and toes. Thumbs and fingers press steadily on one small point at a time, rather than gliding over the whole foot.',
@@ -68,7 +68,7 @@ export const details: Record<string, ServiceDetail> = {
     ],
   },
   'massage-combinations': {
-    title: 'Massage Combos Cape Town | Foot and Body | Wellness Touch',
+    title: 'Massage Combos Cape Town | Foot and Body | Mobile Wellness Touch',
     description: 'Foot and back or foot and full-body massage combos in Cape Town, at your home, hotel or work. From R600 for one hour. Enquire on WhatsApp.',
     session: [
       'A combo is one appointment in two parts. One part is for your feet, and the other is for your back, neck and shoulders or your full body.',
@@ -81,7 +81,7 @@ export const details: Record<string, ServiceDetail> = {
     ],
   },
   'hand-massage': {
-    title: 'Hand Massage Cape Town | Mobile Add-on | Wellness Touch',
+    title: 'Hand Massage Cape Town | Mobile Add-on | Mobile Wellness Touch',
     description: 'A 20 minute hand massage for R250, to add to your mobile massage in Cape Town. Slow work across the palms, fingers and wrists. Enquire on WhatsApp.',
     session: ['Each hand gets its own time. The massage starts at the wrist, opens out across the palm and finishes with each finger. It fits easily at the end of a longer massage.'],
     tips: ['Take off rings and watches first.', 'Mention sore joints, cuts or recent injuries.', 'Try it with a head massage for a quiet finish.'],
@@ -91,7 +91,7 @@ export const details: Record<string, ServiceDetail> = {
     image: { src: linen, alt: 'Massage table made up with clean cream and white towels' },
   },
   'head-massage': {
-    title: 'Head Massage Cape Town | Mobile Add-on | Wellness Touch',
+    title: 'Head Massage Cape Town | Mobile Add-on | Mobile Wellness Touch',
     description: 'A 20 minute head massage for R250, to add to your mobile massage in Cape Town. Gentle work on the scalp, temples and neck. Enquire on WhatsApp.',
     session: ['Fingertips move in slow circles over the scalp and temples, then down to the base of the neck. Many people like it last, when the rest of the body has already settled.'],
     tips: ['Say whether you are happy to have oil in your hair.', 'Tell us about braids, extensions or a sensitive scalp.', 'Mention recent head or neck injuries when you enquire.'],
@@ -101,7 +101,7 @@ export const details: Record<string, ServiceDetail> = {
     image: { src: hotel, alt: 'Massage table covered with towels and white linen in a bright room' },
   },
   'leg-massage': {
-    title: 'Leg Massage Cape Town | Mobile Add-on | Wellness Touch',
+    title: 'Leg Massage Cape Town | Mobile Add-on | Mobile Wellness Touch',
     description: 'A 30 minute leg massage for R300, to add to your mobile massage in Cape Town. Thighs, calves and ankles, with pressure you choose. Enquire on WhatsApp.',
     session: ['Half an hour gives each leg proper attention. The massage works along the thighs and calves and ends at the ankles, with light or firm pressure as you prefer.'],
     tips: ['Tell us if you have just run a race or finished a long hike.', 'Pair it with reflexology or a foot soak.', 'If a leg is swollen, hot or suddenly painful, see a doctor before booking a massage.'],
@@ -111,7 +111,7 @@ export const details: Record<string, ServiceDetail> = {
     image: { src: deck, alt: 'Massage table with clean towels on an outdoor deck' },
   },
   'foot-soak-and-scrub': {
-    title: 'Foot Soak and Scrub Cape Town | Wellness Touch',
+    title: 'Foot Soak and Scrub Cape Town | Mobile Wellness Touch',
     description: 'A 20 minute foot soak and scrub for R300, brought to your home, hotel or work in Cape Town. A soft start to a foot massage. Enquire on WhatsApp.',
     session: ['Your feet rest in warm water first. Once the skin has softened, a scrub is worked over the heels, soles and toes, then rinsed away.'],
     tips: ['Have it before a foot massage.', 'Remove toe rings and anklets first.', 'Leave it for another day if you have cuts, blisters or a foot infection.'],
