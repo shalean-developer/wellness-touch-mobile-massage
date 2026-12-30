@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import PageHead from '../../components/PageHead.astro';
 import deck from '../../assets/images/setup-deck.jpg';
 import { areas } from '../../data/areas';
+import { suburbs, suburbHref } from '../../data/suburbs';
 import { generalWhatsapp } from '../../lib/booking';
 ---
 <Layout title="Mobile Massage Areas: Cape Town, Stellenbosch, Somerset West" description="Mobile massage in Cape Town, the Southern Suburbs, Northern Suburbs, Stellenbosch and Somerset West. Ask if we cover your suburb.">
@@ -25,12 +26,12 @@ import { generalWhatsapp } from '../../lib/booking';
             <div>
               <h2><a class="plain" href={`/service-areas/${a.id}/`}>{a.name}</a></h2>
               <p style="margin-top:14px">{a.body}</p>
-              <ul class="tags" aria-label={`Places in ${a.name}, as examples`}>{a.places.map((p) => <li>{p}</li>)}</ul>
+              <nav class="jump" style="margin:18px 0 0" aria-label={`Places in ${a.name}`}>{suburbs.filter((s) => s.area === a.id).map((s) => <a href={suburbHref(s.id)}>{s.name}</a>)}</nav>
               <p style="margin-top:10px"><a class="textlink" href={`/service-areas/${a.id}/`}>Massage in {a.within}</a></p>
             </div>
           </article>
         ))}
-        <p class="note" style="margin-top:36px">The places listed are examples, not a full list.</p>
+        <p class="note" style="margin-top:36px">Not on the list? Ask us. We may still be able to come.</p>
       </div>
     </div>
   </section>

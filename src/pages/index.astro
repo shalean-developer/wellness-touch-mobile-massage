@@ -10,6 +10,7 @@ import homeVisit from '../assets/images/home-visit.jpg';
 import deck from '../assets/images/setup-deck.jpg';
 import { services } from '../data/services';
 import { areas } from '../data/areas';
+import { suburbs, suburbHref } from '../data/suburbs';
 import { findOption, formatDuration, formatPrice, priceList } from '../data/pricing';
 import { site, testimonials } from '../data/site';
 import { faqSchema } from '../lib/schema';
@@ -133,6 +134,7 @@ const from = (s: (typeof services)[number]) => Math.min(...s.options.map((id) =>
       <ul class="arealist">
         {areas.map((a) => <li><a href={`/service-areas/${a.id}/`}><b>{a.name}</b><span>{a.short}</span></a></li>)}
       </ul>
+      <nav class="jump mid more" aria-label="Suburbs">{suburbs.map((s) => <a href={suburbHref(s.id)}>{s.name}</a>)}</nav>
       <p class="more mid"><a class="btn line" href="/service-areas/">Ask about your area</a></p>
     </div>
   </section>

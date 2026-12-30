@@ -1,0 +1,73 @@
+---
+import type { ImageMetadata } from 'astro';
+import Layout from '../layouts/Layout.astro';
+import PageHead from './PageHead.astro';
+import ContactBand from './ContactBand.astro';
+import Faq from './Faq.astro';
+import Icon from './Icon.astro';
+import bedroom from '../assets/images/setup-bedroom-wide.jpg';
+import deck from '../assets/images/setup-deck.jpg';
+import hotel from '../assets/images/setup-hotel.jpg';
+import linen from '../assets/images/setup-linen.jpg';
+import { areas } from '../data/areas';
+import { services } from '../data/services';
+import { suburbs, suburbHref, type Suburb } from '../data/suburbs';
+import { findOption, formatPrice } from '../data/pricing';
+import { breadcrumbSchema, faqSchema } from '../lib/schema';
+
+interface Props { s: Suburb; i: number }
+const { s, i } = Astro.props;
+const area = areas.find((a) => a.id === s.area)!;
+const photos: { src: ImageMetadata; alt: string }[] = [
+  { src: bedroom, alt: 'Massage table set up with towels and oil in a guest room' },
+  { src: hotel, alt: 'Massage table covered with towels and white linen in a bright room' },
+  { src: deck, alt: 'Massage table with clean towels set up on an outdoor deck' },
+  { src: linen, alt: 'Massage table made up with clean cream and white towels' },
+];
+const photo = photos[i % photos.length]!;
+const inCape = s.id === 'city-centre' ? 'the Cape Town City Centre' : s.name;
+const short = `Mobile Massage ${s.name} | Mobile Wellness Touch`;
+const picks = s.picks.map((p) => {
+  const service = services.find((x) => x.id === p.service)!;
+  const prices = service.options.map((id) => findOption(id)!.option.price);
+  return { ...p, name: service.name, price: `${prices.length > 1 ? 'from ' : ''}${formatPrice(Math.min(...prices))}` };
+});
+const near = s.near.map((id) => suburbs.find((x) => x.id === id)!);
+---
+<Layout title={short} description={s.description} schema={[
+  breadcrumbSchema([{ name: 'Service areas', path: '/service-areas/' }, { name: area.name, path: suburbHref(area.id) }, { name: s.name, path: suburbHref(s.id) }]),
+  faqSchema(s.faqs),
+]}>
+  <PageHead title={`Mobile massage in ${inCape}`} intro={s.intro} image={photo.src} alt={photo.alt}>
+    <div class="btns"><a class="btn gold" href="/contact/">Book a massage</a><a class="btn line" href="/pricing/">See prices</a></div>
+  </PageHead>
+  <section class="band">
+    <div class="wrap split top-align">
+      <div class="stack">
+        <h2>{s.heading}</h2>
+        {s.body.map((p) => <p>{p}</p>)}
+        <p>{s.name} is part of the area we cover in <a class="textlink" href={suburbHref(area.id)}>{area.within}</a>.</p>
+      </div>
+      <div><h2>Getting to you</h2><ul class="why">{s.access.map((t) => <li><Icon name="check" /><span>{t}</span></li>)}</ul></div>
+    </div>
+  </section>
+  <section class="band cream">
+    <div class="wrap">
+      <div class="head mid"><h2>Three good choices for {s.name}</h2></div>
+      <div class="extras" style="margin-top:0">
+        {picks.map((p) => <a href={`/services/${p.service}/`}><b>{p.name}</b><small>{p.why}</small><em>{p.price}</em></a>)}
+      </div>
+      <p class="more mid"><a class="textlink" href="/services/">See all our massages</a></p>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap narrow"><div class="head mid"><h2>Questions about booking in {s.name}</h2></div><Faq items={s.faqs} /></div>
+  </section>
+  <section class="band flush">
+    <div class="wrap">
+      <div class="head mid"><h2>Also nearby</h2></div>
+      <nav class="jump mid" aria-label="Nearby places">{near.map((n) => <a href={suburbHref(n.id)}>{n.name}</a>)}<a href={suburbHref(area.id)}>All of {area.within}</a></nav>
+    </div>
+  </section>
+  <ContactBand id={`book-${s.id}`} title={`Book a massage in ${inCape}`} />
+</Layout>
