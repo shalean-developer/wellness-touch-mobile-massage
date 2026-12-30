@@ -29,8 +29,10 @@ import { generalWhatsapp } from '../lib/booking';
   <p><strong>This is an enquiry, not a confirmed appointment.</strong> We confirm by reply, depending on availability.</p>
   <div class="trap" aria-hidden="true"><label for="leave_blank">Leave this empty</label><input id="leave_blank" name="leave_blank" tabindex="-1" autocomplete="off" /></div>
   <p class="aside" id="send-error" role="alert" hidden></p>
-  <div class="btns"><button class="btn" type="submit" id="send-email">Send enquiry</button><button class="btn line" type="button" id="send-whatsapp">Send on WhatsApp instead</button></div>
-  <p class="note">Your enquiry is emailed to us. This website does not keep a copy. Read our <a class="textlink" href="/privacy/">privacy notice</a>.</p>
+  {site.formSendsEmail
+    ? <div class="btns"><button class="btn" type="submit" id="send-email">Send enquiry</button><button class="btn line" type="button" id="send-whatsapp">Send on WhatsApp instead</button></div>
+    : <button class="btn" type="submit">Send on WhatsApp</button>}
+  <p class="note">{site.formSendsEmail ? 'Your enquiry is emailed to us. This website does not keep a copy.' : 'WhatsApp opens with your message ready, and you press send. This website does not keep a copy.'} Read our <a class="textlink" href="/privacy/">privacy notice</a>.</p>
 </form>
 <section class="sent" id="booking-sent" hidden aria-labelledby="sent-title">
   <h2 id="sent-title" tabindex="-1">Thank you</h2>

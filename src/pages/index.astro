@@ -121,7 +121,7 @@ const from = (s: (typeof services)[number]) => Math.min(...s.options.map((id) =>
       <ol class="steps">
         <li><h3>Choose your massage</h3><p>Compare treatments and times. The listed price shows as soon as you choose.</p></li>
         <li><h3>Tell us when and where</h3><p>Add your preferred date and time, your suburb and your contact details.</p></li>
-        <li><h3>Send your enquiry</h3><p>One tap sends the form to us by email, or on WhatsApp if you prefer.</p></li>
+        <li><h3>Send your enquiry</h3><p>{site.formSendsEmail ? 'One tap sends the form to us by email, or on WhatsApp if you prefer.' : 'The form writes the WhatsApp message for you. Check it and press send.'}</p></li>
         <li><h3>Wait for our reply</h3><p>We check availability and agree the details. Only then is your appointment confirmed.</p></li>
       </ol>
       <p class="more mid"><a class="btn gold big" href="/contact/">Book your massage now</a></p>

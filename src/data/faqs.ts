@@ -3,7 +3,7 @@ import { site } from './site';
 export const faqs = [
   {
     q: 'How do I book a mobile massage?',
-    a: `Choose a treatment, fill in the booking form and send it to us by email or WhatsApp. You can also call or message us on ${site.phoneDisplay}.`,
+    a: `Choose a treatment, fill in the booking form and send it to us ${site.formSendsEmail ? 'by email or WhatsApp' : 'on WhatsApp'}. You can also call or message us on ${site.phoneDisplay}.`,
   },
   {
     q: 'How much does a mobile massage cost in Cape Town?',

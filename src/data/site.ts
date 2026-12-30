@@ -6,6 +6,8 @@ export const site = {
   url: 'https://www.mobilewellnesstouch.co.za',
   phoneDisplay: '075 448 1780',
   email: 'info@mobilewellnesstouch.co.za',
+  /** true: the form emails enquiries through send-enquiry.php (needs the Resend key on the server). false: it uses WhatsApp only. */
+  formSendsEmail: false as boolean,
   /** International format without the plus sign, as wa.me links need it. */
   phoneIntl: '27754481780',
 } as const;

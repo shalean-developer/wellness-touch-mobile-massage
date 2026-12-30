@@ -102,11 +102,12 @@ if (form && sent) {
     sent.scrollIntoView({ block: 'start' });
   };
   const problem = $('send-error')!;
-  const sendButton = $<HTMLButtonElement>('send-email')!;
+  const sendButton = $<HTMLButtonElement>('send-email');
 
   /* Email: the server passes the enquiry on to the business */
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (!sendButton) { sendOnWhatsapp(); return; }
     const booking = check();
     if (!booking || sendButton.disabled) return;
     problem.hidden = true;
@@ -132,7 +133,7 @@ if (form && sent) {
     }
   });
 
-  $('send-whatsapp')!.addEventListener('click', () => {
+  const sendOnWhatsapp = () => {
     const booking = check();
     if (!booking) return;
     const message = bookingMessage(booking);
@@ -140,7 +141,8 @@ if (form && sent) {
     $<HTMLAnchorElement>('sent-link')!.href = url;
     showSent('Now press send in WhatsApp', 'Your message is ready. We receive it only once you press send, and your appointment is confirmed only when we reply and agree the details with you.', true, message);
     openWhatsapp(url);
-  });
+  };
+  $('send-whatsapp')?.addEventListener('click', sendOnWhatsapp);
 
   $('sent-edit')!.addEventListener('click', () => {
     sent.hidden = true;

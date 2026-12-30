@@ -5,12 +5,12 @@ import Icon from '../components/Icon.astro';
 import { site, telHref } from '../data/site';
 import { generalWhatsapp } from '../lib/booking';
 ---
-<Layout title="Book a Mobile Massage in Cape Town | Contact Mobile Wellness Touch" description="Send a booking enquiry online or on WhatsApp, or call 075 448 1780. Choose your massage, preferred date and time, and we will reply to confirm availability.">
+<Layout title="Book a Mobile Massage in Cape Town | Contact Mobile Wellness Touch" description="Send a booking enquiry on WhatsApp, or call 075 448 1780. Choose your massage, preferred date and time, and we will reply to confirm availability.">
   <section class="band cream">
     <div class="wrap split wide-r top-align booking">
       <div class="stack">
         <h1>Book your massage</h1>
-        <p class="lead">Fill in the form and send it to us by email or WhatsApp. Prefer to talk? Call or message us directly.</p>
+        <p class="lead">Fill in the form and send it to us {site.formSendsEmail ? 'by email or WhatsApp' : 'on WhatsApp'}. Prefer to talk? Call or message us directly.</p>
         <p><a class="phone" href={telHref}>{site.phoneDisplay}</a></p>
         <p><a class="textlink" href={`mailto:${site.email}`}>{site.email}</a></p>
         <div class="btns">
