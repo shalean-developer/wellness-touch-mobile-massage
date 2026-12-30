@@ -5,6 +5,7 @@ export const site = {
   tagline: 'Relax • Rebalance • Rejuvenate',
   url: 'https://www.mobilewellnesstouch.co.za',
   phoneDisplay: '075 448 1780',
+  email: 'info@mobilewellnesstouch.co.za',
   /** International format without the plus sign, as wa.me links need it. */
   phoneIntl: '27754481780',
 } as const;

@@ -3,7 +3,7 @@ import { site } from './site';
 export const faqs = [
   {
     q: 'How do I book a mobile massage?',
-    a: `Choose a treatment, fill in the booking form and send the WhatsApp message it prepares for you. You can also call or message us on ${site.phoneDisplay}.`,
+    a: `Choose a treatment, fill in the booking form and send it to us by email or WhatsApp. You can also call or message us on ${site.phoneDisplay}.`,
   },
   {
     q: 'How much does a mobile massage cost in Cape Town?',
@@ -23,7 +23,7 @@ export const faqs = [
   },
   {
     q: 'Do you travel outside Cape Town?',
-    a: 'We cover the City Bowl and Atlantic Seaboard, the Southern and Northern Suburbs, Stellenbosch and Somerset West. We welcome enquiries from the rest of South Africa, but those bookings depend on travel arrangements and availability.',
+    a: 'We cover the City Bowl and Atlantic Seaboard, the Southern and Northern Suburbs, the Western Seaboard, Stellenbosch and Somerset West. We welcome enquiries from the rest of South Africa, but those bookings depend on travel arrangements and availability.',
   },
   {
     q: 'What should I tell you before my massage?',

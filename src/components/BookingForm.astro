@@ -6,7 +6,7 @@ import { generalWhatsapp } from '../lib/booking';
 <noscript>
   <p class="aside">The booking form needs JavaScript. You can still book on <a href={generalWhatsapp}>WhatsApp</a> or by calling <a href={telHref}>{site.phoneDisplay}</a>.</p>
 </noscript>
-<form class="form" id="booking-form" novalidate>
+<form class="form" id="booking-form" action="/send-enquiry.php" method="post" novalidate>
   <fieldset>
     <legend>Your massage</legend>
     <TreatmentSelect id="treatment" error />
@@ -27,14 +27,16 @@ import { generalWhatsapp } from '../lib/booking';
     <div class="field"><label for="notes">Additional information (optional)</label><small id="notes-hint">Pressure you like, add-ons, access to the building, or any health concern we should know about.</small><textarea id="notes" name="notes" maxlength="600" aria-describedby="notes-hint"></textarea></div>
   </fieldset>
   <p><strong>This is an enquiry, not a confirmed appointment.</strong> We confirm by reply, depending on availability.</p>
-  <button class="btn" type="submit">Continue on WhatsApp</button>
-  <p class="note">Your details go into a WhatsApp message that you send yourself. This website does not store them. Read our <a class="textlink" href="/privacy/">privacy notice</a>.</p>
+  <div class="trap" aria-hidden="true"><label for="leave_blank">Leave this empty</label><input id="leave_blank" name="leave_blank" tabindex="-1" autocomplete="off" /></div>
+  <p class="aside" id="send-error" role="alert" hidden></p>
+  <div class="btns"><button class="btn" type="submit" id="send-email">Send enquiry</button><button class="btn line" type="button" id="send-whatsapp">Send on WhatsApp instead</button></div>
+  <p class="note">Your enquiry is emailed to us. This website does not keep a copy. Read our <a class="textlink" href="/privacy/">privacy notice</a>.</p>
 </form>
 <section class="sent" id="booking-sent" hidden aria-labelledby="sent-title">
-  <h2 id="sent-title" tabindex="-1">Now press send in WhatsApp</h2>
-  <p>Your message is ready. We receive it only once you press send, and your appointment is confirmed only when we reply and agree the details with you.</p>
-  <div class="btns"><a class="btn gold" id="sent-link" href={generalWhatsapp} target="_blank" rel="noopener">Open WhatsApp</a><button class="btn line" type="button" id="sent-copy">Copy message</button><button class="btn line" type="button" id="sent-edit">Edit details</button></div>
+  <h2 id="sent-title" tabindex="-1">Thank you</h2>
+  <p id="sent-lead"></p>
+  <div class="btns" id="sent-actions"><a class="btn gold" id="sent-link" href={generalWhatsapp} target="_blank" rel="noopener">Open WhatsApp</a><button class="btn line" type="button" id="sent-copy">Copy message</button><button class="btn line" type="button" id="sent-edit">Edit details</button></div>
   <p role="status" id="sent-status"></p>
   <pre id="sent-text"></pre>
-  <p>No WhatsApp on this device? Call <a href={telHref}>{site.phoneDisplay}</a>.</p>
+  <p>Need to change something? Call <a href={telHref}>{site.phoneDisplay}</a> or email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
 </section>

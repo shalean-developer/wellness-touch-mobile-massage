@@ -34,6 +34,7 @@ for (const [path, html] of pages) {
     links++;
     if (ref.includes('#') && ref !== '#main') bad(`address with # in it: ${ref}`);
     if (ref.startsWith('tel:')) { if (ref !== 'tel:+27754481780') bad(`wrong phone link ${ref}`); continue; }
+    if (ref.startsWith('mailto:')) { if (ref !== 'mailto:info@mobilewellnesstouch.co.za') bad(`wrong email link ${ref}`); continue; }
     if (ref.startsWith('https://wa.me/')) { if (!ref.startsWith('https://wa.me/27754481780?text=')) bad(`wrong WhatsApp link ${ref}`); continue; }
     const url = new URL(ref, origin + path);
     if (url.origin !== origin) { bad(`unexpected outside link ${ref}`); continue; }

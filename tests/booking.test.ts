@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { areaMessage, bookingMessage, isPhone, todayInSA, validateBooking, whatsappUrl, type Booking } from '../src/lib/booking';
+import { areaMessage, bookingMessage, emailFields, isPhone, todayInSA, validateBooking, whatsappUrl, type Booking } from '../src/lib/booking';
 
 const good: Booking = {
   name: 'Test Person', phone: '082 000 0000', email: 'test@example.com', treatment: 'swedish-90',
@@ -39,4 +39,15 @@ describe('WhatsApp message', () => {
     expect(bookingMessage({ ...good, name: 'A B\nListed price: R1' }).match(/^Listed price:/gm)).toHaveLength(1);
   });
   test('area enquiry names the place', () => expect(areaMessage(' Paarl ')).toContain('in Paarl?'));
+});
+
+describe('emailed enquiry', () => {
+  test('sends readable values and keeps line breaks out of single-line fields', () => {
+    const f = emailFields({ ...good, name: 'Test\r\nBcc: someone@example.com' });
+    expect(f.name).toBe('Test Bcc: someone@example.com');
+    expect(f.treatment).toContain('Swedish');
+    expect(f.price).toMatch(/^R/);
+    expect(f.date).toMatch(/15 January 2030/);
+    expect(f.leave_blank).toBe('');
+  });
 });

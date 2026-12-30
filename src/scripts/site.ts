@@ -1,4 +1,5 @@
-import { areaMessage, bookingMessage, clean, todayInSA, validateBooking, whatsappUrl, type Booking } from '../lib/booking';
+import { site } from '../data/site';
+import { areaMessage, bookingMessage, clean, emailFields, todayInSA, validateBooking, whatsappUrl, type Booking } from '../lib/booking';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T | null;
 document.documentElement.classList.add('js');
@@ -78,24 +79,66 @@ if (form && sent) {
     if (tried) setError(k, validateBooking(read())[k]);
   });
 
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
+  /** Shows any mistakes, and returns the booking only when there are none. */
+  const check = (): Booking | null => {
     tried = true;
     const booking = read();
     const errors = validateBooking(booking);
     fields.forEach((k) => setError(k, errors[k]));
     const first = fields.find((k) => errors[k]);
-    if (first) { input(first).focus(); return; }
+    if (first) { input(first).focus(); return null; }
+    return booking;
+  };
 
-    const message = bookingMessage(booking);
-    const url = whatsappUrl(message);
-    $<HTMLAnchorElement>('sent-link')!.href = url;
+  const showSent = (title: string, lead: string, whatsapp: boolean, message: string) => {
+    $('sent-title')!.textContent = title;
+    $('sent-lead')!.textContent = lead;
+    $('sent-actions')!.hidden = !whatsapp;
     $('sent-text')!.textContent = message;
     $('sent-status')!.textContent = '';
     form.hidden = true;
     sent.hidden = false;
     $('sent-title')!.focus({ preventScroll: true });
     sent.scrollIntoView({ block: 'start' });
+  };
+  const problem = $('send-error')!;
+  const sendButton = $<HTMLButtonElement>('send-email')!;
+
+  /* Email: the server passes the enquiry on to the business */
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const booking = check();
+    if (!booking || sendButton.disabled) return;
+    problem.hidden = true;
+    sendButton.disabled = true;
+    sendButton.textContent = 'Sending…';
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST', body: new URLSearchParams(emailFields(booking, input('leave_blank').value)), signal: AbortSignal.timeout(20000),
+      });
+      const result = await response.json();
+      if (!response.ok || result.ok !== true) throw new Error(String(response.status));
+      showSent('Thank you, we have your enquiry', 'We will check your date and time and reply by phone, WhatsApp or email. Your appointment is confirmed only once we have agreed the details with you.', false, bookingMessage(booking));
+      form.reset();
+      tried = false;
+      if (treatment) showPrice(treatment);
+    } catch {
+      // Nothing typed is lost: the client can use WhatsApp or try again.
+      problem.textContent = `Your enquiry could not be sent by email just now. Please use “Send on WhatsApp instead”, or call ${site.phoneDisplay}.`;
+      problem.hidden = false;
+    } finally {
+      sendButton.disabled = false;
+      sendButton.textContent = 'Send enquiry';
+    }
+  });
+
+  $('send-whatsapp')!.addEventListener('click', () => {
+    const booking = check();
+    if (!booking) return;
+    const message = bookingMessage(booking);
+    const url = whatsappUrl(message);
+    $<HTMLAnchorElement>('sent-link')!.href = url;
+    showSent('Now press send in WhatsApp', 'Your message is ready. We receive it only once you press send, and your appointment is confirmed only when we reply and agree the details with you.', true, message);
     openWhatsapp(url);
   });
 

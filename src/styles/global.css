@@ -315,3 +315,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 /* Links inside a sentence keep the normal line spacing */
 p .textlink { display: inline; min-height: 0; }
+
+/* A box only robots fill in, kept out of sight for everyone else */
+.trap { position: absolute; left: -9999px; }
+[hidden] { display: none !important; }

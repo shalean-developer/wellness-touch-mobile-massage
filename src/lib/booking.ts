@@ -76,6 +76,24 @@ export function bookingMessage(b: Booking): string {
   return lines.join('\n');
 }
 
+/** What the contact form posts to send-enquiry.php. */
+export const emailFields = (b: Booking, trap = ''): Record<string, string> => {
+  const found = findOption(b.treatment);
+  if (!found) throw new Error(`Unknown treatment: ${b.treatment}`);
+  return {
+    treatment: optionLabel(found.group, found.option),
+    price: formatPrice(found.option.price),
+    date: formatDate(b.date),
+    time: b.time,
+    name: clean(b.name, 100),
+    phone: clean(b.phone, 24),
+    email: clean(b.email, 120),
+    address: clean(b.address),
+    notes: clean(b.notes, 600),
+    leave_blank: trap,
+  };
+};
+
 export const areaMessage = (place: string) =>
   `Hello ${site.shortName}, do you offer mobile massage in ${clean(place, 100)}? Please let me know about availability and any travel arrangements.`;
 

@@ -13,6 +13,7 @@ export const businessSchema = () => ({
   description: 'Mobile massage at homes, hotels and workplaces in and around Cape Town.',
   url: `${site.url}/`,
   telephone: `+${site.phoneIntl}`,
+  email: site.email,
   image: `${site.url}/og-image.jpg`,
   logo: `${site.url}/logo.png`,
   currenciesAccepted: 'ZAR',
