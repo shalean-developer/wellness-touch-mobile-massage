@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { areaMessage, bookingMessage, emailFields, isPhone, todayInSA, validateBooking, whatsappUrl, type Booking } from '../src/lib/booking';
+import { areaMessage, bookingMessage, emailFields, isPhone, savedFields, todayInSA, validateBooking, whatsappUrl, type Booking } from '../src/lib/booking';
 
 const good: Booking = {
   name: 'Test Person', phone: '082 000 0000', email: 'test@example.com', treatment: 'swedish-90',
@@ -49,5 +49,14 @@ describe('emailed enquiry', () => {
     expect(f.price).toMatch(/^R/);
     expect(f.date).toMatch(/15 January 2030/);
     expect(f.leave_blank).toBe('');
+  });
+});
+
+describe('saved request', () => {
+  test('keeps the notes out and says only that there were some', () => {
+    const f = savedFields({ ...good, notes: 'Bad back' }, 'some-ref');
+    expect(JSON.stringify(f)).not.toContain('Bad back');
+    expect(f).toMatchObject({ has_notes: '1', day: '2030-01-15', ref: 'some-ref', name: 'Test Person' });
+    expect(savedFields(good, 'x').has_notes).toBe('0');
   });
 });

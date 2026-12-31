@@ -8,6 +8,8 @@ export const site = {
   email: 'info@mobilewellnesstouch.co.za',
   /** true: the form emails enquiries through send-enquiry.php (needs the Resend key on the server). false: it uses WhatsApp only. */
   formSendsEmail: false as boolean,
+  /** true: the contact page also saves each request in the private database, through save-booking.php. */
+  savesBookings: true as boolean,
   /** International format without the plus sign, as wa.me links need it. */
   phoneIntl: '27754481780',
 } as const;

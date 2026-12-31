@@ -13,3 +13,4 @@ dist-subfolder/
 .netlify/
 .wrangler/
 resend-key.txt
+bookings-settings.txt

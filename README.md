@@ -2,7 +2,7 @@
 
 The website of Mobile Wellness Touch, a mobile massage service in Cape Town, South Africa.
 
-It is a static site built with [Astro](https://astro.build) and TypeScript. There is no server, database, payment gateway, tracking or API key. The booking form writes a WhatsApp message on the visitor's own device, and the visitor sends it.
+It is a static site built with [Astro](https://astro.build) and TypeScript. There is no payment gateway or tracking. The booking form writes a WhatsApp message on the visitor's own device, and the visitor sends it. The form also saves the request in a MySQL database through a small PHP script.
 
 **Why Astro and not Next.js?** Every page is fixed content and only the menu and forms need a script. Astro sends plain HTML with a few kilobytes of JavaScript, so pages load quickly and can be hosted almost anywhere.
 
@@ -62,6 +62,26 @@ scripts/           check of the built site: links, anchors, headings, metadata
 6. After launch, add the site to Google Search Console and submit `https://www.mobilewellnesstouch.co.za/sitemap-index.xml`.
 
 For ordinary cPanel hosting, upload the *contents* of `dist/` to `public_html`. Include the hidden `.htaccess` file, which holds the security headers, caching and the 404 page. Set the HTTPS and `www` redirects in the hosting panel.
+
+### Booking requests database
+
+This part needs PHP 7.4 or newer with `pdo_mysql` and `mbstring`, such as on Plesk. It does not work on Cloudflare Pages or Netlify.
+
+- `public/save-booking.php` saves each request. If saving fails, WhatsApp still opens.
+- `/bookings/` is the private page that lists the requests. It is not linked from the site or named in `robots.txt`.
+- "Additional information" is never saved, because it can hold health details.
+- Requests are deleted 12 months after the preferred date, the next time a request is saved or the private page is opened. Change `KEEP_MONTHS` in `public/bookings/lib.php` and the privacy page together.
+
+Create an empty database, then put `bookings-settings.txt` one level **above** the public folder. The table is made on first use.
+
+```
+database name: ...
+database user: ...
+database password: ...
+page password: ... (12 characters or more)
+```
+
+Add `database host: ...` only if the database is not on `localhost`. Set `savesBookings` in `src/data/site.ts` to `false` to switch saving off.
 
 ### Test copy in a subfolder
 
