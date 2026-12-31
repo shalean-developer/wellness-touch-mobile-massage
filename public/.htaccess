@@ -1,6 +1,11 @@
 # Rules for Apache and LiteSpeed hosting, such as Plesk. Keep in step with _headers.
 ErrorDocument 404 /404.html
 
+# Private settings belong one level above this folder. If one is put here by mistake, it is not served.
+<FilesMatch "^(bookings-settings|resend-key)">
+  Require all denied
+</FilesMatch>
+
 # The Cape Town area page was renamed, because the homepage is the page for Cape Town.
 <IfModule mod_alias.c>
   RedirectMatch 301 ^/service-areas/cape-town/?$ /service-areas/atlantic-seaboard/
