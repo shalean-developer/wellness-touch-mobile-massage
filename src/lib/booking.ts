@@ -94,6 +94,12 @@ export const emailFields = (b: Booking, trap = ''): Record<string, string> => {
   };
 };
 
+/** What the contact form posts to save-booking.php. The notes can hold health details, so they stay out of the database. */
+export const savedFields = (b: Booking, ref: string, trap = ''): Record<string, string> => {
+  const { treatment, price, time, name, phone, email, address, notes, leave_blank } = emailFields(b, trap);
+  return { treatment, price, day: b.date, time, name, phone, email, address, has_notes: notes ? '1' : '0', ref, leave_blank };
+};
+
 export const areaMessage = (place: string) =>
   `Hello ${site.shortName}, do you offer mobile massage in ${clean(place, 100)}? Please let me know about availability and any travel arrangements.`;
 

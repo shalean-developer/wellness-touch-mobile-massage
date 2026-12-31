@@ -1,5 +1,5 @@
 import { site } from '../data/site';
-import { areaMessage, bookingMessage, clean, emailFields, todayInSA, validateBooking, whatsappUrl, type Booking } from '../lib/booking';
+import { areaMessage, bookingMessage, clean, emailFields, savedFields, todayInSA, validateBooking, whatsappUrl, type Booking } from '../lib/booking';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T | null;
 document.documentElement.classList.add('js');
@@ -104,6 +104,15 @@ if (form && sent) {
   const problem = $('send-error')!;
   const sendButton = $<HTMLButtonElement>('send-email');
 
+  /* Saves the request for the business. It never holds up the client: if it fails, the message still goes through. */
+  let ref = crypto.randomUUID();
+  const save = (booking: Booking) => {
+    if (!site.savesBookings) return;
+    fetch('/save-booking.php', {
+      method: 'POST', keepalive: true, body: new URLSearchParams(savedFields(booking, ref, input('leave_blank').value)),
+    }).catch(() => {});
+  };
+
   /* Email: the server passes the enquiry on to the business */
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -119,6 +128,8 @@ if (form && sent) {
       });
       const result = await response.json();
       if (!response.ok || result.ok !== true) throw new Error(String(response.status));
+      save(booking);
+      ref = crypto.randomUUID();
       showSent('Thank you, we have your enquiry', 'We will check your date and time and reply by phone, WhatsApp or email. Your appointment is confirmed only once we have agreed the details with you.', false, bookingMessage(booking));
       form.reset();
       tried = false;
@@ -136,10 +147,11 @@ if (form && sent) {
   const sendOnWhatsapp = () => {
     const booking = check();
     if (!booking) return;
+    save(booking);
     const message = bookingMessage(booking);
     const url = whatsappUrl(message);
     $<HTMLAnchorElement>('sent-link')!.href = url;
-    showSent('Now press send in WhatsApp', 'Your message is ready. We receive it only once you press send, and your appointment is confirmed only when we reply and agree the details with you.', true, message);
+    showSent('Now press send in WhatsApp', 'Your message is ready. We receive the message only once you press send, and your appointment is confirmed only when we reply and agree the details with you.', true, message);
     openWhatsapp(url);
   };
   $('send-whatsapp')?.addEventListener('click', sendOnWhatsapp);
